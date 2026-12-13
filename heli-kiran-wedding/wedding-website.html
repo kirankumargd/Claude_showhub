@@ -227,6 +227,38 @@
     max-width: 600px;
     margin: 0 auto;
     animation: fadeIn 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, #faf6f1 0%, #f5efe6 40%, #faf6f1 100%);
+  }
+
+  .section-page::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, #8b2e3b 0%, #d4a574 50%, transparent 100%);
+    opacity: 0.3;
+    z-index: 0;
+  }
+
+  .section-bg-mandala {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 280px;
+    height: 280px;
+    opacity: 0.07;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .section-page > *:not(.section-bg-mandala) {
+    position: relative;
+    z-index: 1;
   }
 
   .section-page.active { display: block; }
@@ -497,8 +529,60 @@
 
 <!-- ===== CEREMONY & RECEPTION ===== -->
 <div id="ceremony" class="section-page">
+  <svg class="section-bg-mandala" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <g transform="translate(100,100)">
+      <circle r="95" fill="none" stroke="#8b2e3b" stroke-width="0.4"/>
+      <circle r="85" fill="none" stroke="#8b2e3b" stroke-width="0.3"/>
+      <circle r="70" fill="none" stroke="#8b2e3b" stroke-width="0.5"/>
+      <circle r="50" fill="none" stroke="#d4a574" stroke-width="0.5"/>
+      <circle r="30" fill="none" stroke="#d4a574" stroke-width="0.5"/>
+      <circle r="12" fill="none" stroke="#8b2e3b" stroke-width="0.4"/>
+      <path d="M0,-88 Q12,-75 0,-62 Q-12,-75 0,-88Z" fill="#8b2e3b"/>
+      <path d="M0,-88 Q12,-75 0,-62 Q-12,-75 0,-88Z" fill="#8b2e3b" transform="rotate(30)"/>
+      <path d="M0,-88 Q12,-75 0,-62 Q-12,-75 0,-88Z" fill="#8b2e3b" transform="rotate(60)"/>
+      <path d="M0,-88 Q12,-75 0,-62 Q-12,-75 0,-88Z" fill="#8b2e3b" transform="rotate(90)"/>
+      <path d="M0,-88 Q12,-75 0,-62 Q-12,-75 0,-88Z" fill="#8b2e3b" transform="rotate(120)"/>
+      <path d="M0,-88 Q12,-75 0,-62 Q-12,-75 0,-88Z" fill="#8b2e3b" transform="rotate(150)"/>
+      <path d="M0,-88 Q12,-75 0,-62 Q-12,-75 0,-88Z" fill="#8b2e3b" transform="rotate(180)"/>
+      <path d="M0,-88 Q12,-75 0,-62 Q-12,-75 0,-88Z" fill="#8b2e3b" transform="rotate(210)"/>
+      <path d="M0,-88 Q12,-75 0,-62 Q-12,-75 0,-88Z" fill="#8b2e3b" transform="rotate(240)"/>
+      <path d="M0,-88 Q12,-75 0,-62 Q-12,-75 0,-88Z" fill="#8b2e3b" transform="rotate(270)"/>
+      <path d="M0,-88 Q12,-75 0,-62 Q-12,-75 0,-88Z" fill="#8b2e3b" transform="rotate(300)"/>
+      <path d="M0,-88 Q12,-75 0,-62 Q-12,-75 0,-88Z" fill="#8b2e3b" transform="rotate(330)"/>
+      <path d="M0,-65 Q8,-57 0,-49 Q-8,-57 0,-65Z" fill="#d4a574" transform="rotate(15)"/>
+      <path d="M0,-65 Q8,-57 0,-49 Q-8,-57 0,-65Z" fill="#d4a574" transform="rotate(45)"/>
+      <path d="M0,-65 Q8,-57 0,-49 Q-8,-57 0,-65Z" fill="#d4a574" transform="rotate(75)"/>
+      <path d="M0,-65 Q8,-57 0,-49 Q-8,-57 0,-65Z" fill="#d4a574" transform="rotate(105)"/>
+      <path d="M0,-65 Q8,-57 0,-49 Q-8,-57 0,-65Z" fill="#d4a574" transform="rotate(135)"/>
+      <path d="M0,-65 Q8,-57 0,-49 Q-8,-57 0,-65Z" fill="#d4a574" transform="rotate(165)"/>
+      <path d="M0,-65 Q8,-57 0,-49 Q-8,-57 0,-65Z" fill="#d4a574" transform="rotate(195)"/>
+      <path d="M0,-65 Q8,-57 0,-49 Q-8,-57 0,-65Z" fill="#d4a574" transform="rotate(225)"/>
+      <path d="M0,-65 Q8,-57 0,-49 Q-8,-57 0,-65Z" fill="#d4a574" transform="rotate(255)"/>
+      <path d="M0,-65 Q8,-57 0,-49 Q-8,-57 0,-65Z" fill="#d4a574" transform="rotate(285)"/>
+      <path d="M0,-65 Q8,-57 0,-49 Q-8,-57 0,-65Z" fill="#d4a574" transform="rotate(315)"/>
+      <path d="M0,-65 Q8,-57 0,-49 Q-8,-57 0,-65Z" fill="#d4a574" transform="rotate(345)"/>
+      <path d="M0,-45 Q6,-40 0,-35 Q-6,-40 0,-45Z" fill="#8b2e3b"/>
+      <path d="M0,-45 Q6,-40 0,-35 Q-6,-40 0,-45Z" fill="#8b2e3b" transform="rotate(45)"/>
+      <path d="M0,-45 Q6,-40 0,-35 Q-6,-40 0,-45Z" fill="#8b2e3b" transform="rotate(90)"/>
+      <path d="M0,-45 Q6,-40 0,-35 Q-6,-40 0,-45Z" fill="#8b2e3b" transform="rotate(135)"/>
+      <path d="M0,-45 Q6,-40 0,-35 Q-6,-40 0,-45Z" fill="#8b2e3b" transform="rotate(180)"/>
+      <path d="M0,-45 Q6,-40 0,-35 Q-6,-40 0,-45Z" fill="#8b2e3b" transform="rotate(225)"/>
+      <path d="M0,-45 Q6,-40 0,-35 Q-6,-40 0,-45Z" fill="#8b2e3b" transform="rotate(270)"/>
+      <path d="M0,-45 Q6,-40 0,-35 Q-6,-40 0,-45Z" fill="#8b2e3b" transform="rotate(315)"/>
+    </g>
+  </svg>
   <button class="back-btn" onclick="goHome()">&#8592; Back</button>
   <h2 class="section-title">Ceremony</h2>
+  <div style="text-align:center;margin:-10px 0 16px">
+    <svg width="220" height="24" viewBox="0 0 220 24">
+      <line x1="0" y1="12" x2="75" y2="12" stroke="#d4a574" stroke-width="0.5" opacity="0.5"/>
+      <line x1="145" y1="12" x2="220" y2="12" stroke="#d4a574" stroke-width="0.5" opacity="0.5"/>
+      <path d="M85,12 Q95,3 110,12 Q125,21 135,12" fill="none" stroke="#8b2e3b" stroke-width="1" opacity="0.45"/>
+      <circle cx="110" cy="12" r="2.5" fill="#d4a574" opacity="0.5"/>
+      <circle cx="90" cy="8" r="1.2" fill="#8b2e3b" opacity="0.25"/>
+      <circle cx="130" cy="16" r="1.2" fill="#8b2e3b" opacity="0.25"/>
+    </svg>
+  </div>
   <p style="text-align:center; margin-bottom:30px; font-size:0.95rem; color:var(--muted-brown);">Our ceremony follows beautiful Hindu wedding traditions. Here's your guide to what's happening and why.</p>
 
   <div class="ceremony-event">
@@ -570,8 +654,60 @@
 
 <!-- ===== ITINERARY ===== -->
 <div id="itinerary" class="section-page">
+  <svg class="section-bg-mandala" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <g transform="translate(100,100)">
+      <circle r="95" fill="none" stroke="#8b2e3b" stroke-width="0.4"/>
+      <circle r="85" fill="none" stroke="#8b2e3b" stroke-width="0.3"/>
+      <circle r="70" fill="none" stroke="#8b2e3b" stroke-width="0.5"/>
+      <circle r="50" fill="none" stroke="#d4a574" stroke-width="0.5"/>
+      <circle r="30" fill="none" stroke="#d4a574" stroke-width="0.5"/>
+      <circle r="12" fill="none" stroke="#8b2e3b" stroke-width="0.4"/>
+      <path d="M0,-88 Q12,-75 0,-62 Q-12,-75 0,-88Z" fill="#8b2e3b"/>
+      <path d="M0,-88 Q12,-75 0,-62 Q-12,-75 0,-88Z" fill="#8b2e3b" transform="rotate(30)"/>
+      <path d="M0,-88 Q12,-75 0,-62 Q-12,-75 0,-88Z" fill="#8b2e3b" transform="rotate(60)"/>
+      <path d="M0,-88 Q12,-75 0,-62 Q-12,-75 0,-88Z" fill="#8b2e3b" transform="rotate(90)"/>
+      <path d="M0,-88 Q12,-75 0,-62 Q-12,-75 0,-88Z" fill="#8b2e3b" transform="rotate(120)"/>
+      <path d="M0,-88 Q12,-75 0,-62 Q-12,-75 0,-88Z" fill="#8b2e3b" transform="rotate(150)"/>
+      <path d="M0,-88 Q12,-75 0,-62 Q-12,-75 0,-88Z" fill="#8b2e3b" transform="rotate(180)"/>
+      <path d="M0,-88 Q12,-75 0,-62 Q-12,-75 0,-88Z" fill="#8b2e3b" transform="rotate(210)"/>
+      <path d="M0,-88 Q12,-75 0,-62 Q-12,-75 0,-88Z" fill="#8b2e3b" transform="rotate(240)"/>
+      <path d="M0,-88 Q12,-75 0,-62 Q-12,-75 0,-88Z" fill="#8b2e3b" transform="rotate(270)"/>
+      <path d="M0,-88 Q12,-75 0,-62 Q-12,-75 0,-88Z" fill="#8b2e3b" transform="rotate(300)"/>
+      <path d="M0,-88 Q12,-75 0,-62 Q-12,-75 0,-88Z" fill="#8b2e3b" transform="rotate(330)"/>
+      <path d="M0,-65 Q8,-57 0,-49 Q-8,-57 0,-65Z" fill="#d4a574" transform="rotate(15)"/>
+      <path d="M0,-65 Q8,-57 0,-49 Q-8,-57 0,-65Z" fill="#d4a574" transform="rotate(45)"/>
+      <path d="M0,-65 Q8,-57 0,-49 Q-8,-57 0,-65Z" fill="#d4a574" transform="rotate(75)"/>
+      <path d="M0,-65 Q8,-57 0,-49 Q-8,-57 0,-65Z" fill="#d4a574" transform="rotate(105)"/>
+      <path d="M0,-65 Q8,-57 0,-49 Q-8,-57 0,-65Z" fill="#d4a574" transform="rotate(135)"/>
+      <path d="M0,-65 Q8,-57 0,-49 Q-8,-57 0,-65Z" fill="#d4a574" transform="rotate(165)"/>
+      <path d="M0,-65 Q8,-57 0,-49 Q-8,-57 0,-65Z" fill="#d4a574" transform="rotate(195)"/>
+      <path d="M0,-65 Q8,-57 0,-49 Q-8,-57 0,-65Z" fill="#d4a574" transform="rotate(225)"/>
+      <path d="M0,-65 Q8,-57 0,-49 Q-8,-57 0,-65Z" fill="#d4a574" transform="rotate(255)"/>
+      <path d="M0,-65 Q8,-57 0,-49 Q-8,-57 0,-65Z" fill="#d4a574" transform="rotate(285)"/>
+      <path d="M0,-65 Q8,-57 0,-49 Q-8,-57 0,-65Z" fill="#d4a574" transform="rotate(315)"/>
+      <path d="M0,-65 Q8,-57 0,-49 Q-8,-57 0,-65Z" fill="#d4a574" transform="rotate(345)"/>
+      <path d="M0,-45 Q6,-40 0,-35 Q-6,-40 0,-45Z" fill="#8b2e3b"/>
+      <path d="M0,-45 Q6,-40 0,-35 Q-6,-40 0,-45Z" fill="#8b2e3b" transform="rotate(45)"/>
+      <path d="M0,-45 Q6,-40 0,-35 Q-6,-40 0,-45Z" fill="#8b2e3b" transform="rotate(90)"/>
+      <path d="M0,-45 Q6,-40 0,-35 Q-6,-40 0,-45Z" fill="#8b2e3b" transform="rotate(135)"/>
+      <path d="M0,-45 Q6,-40 0,-35 Q-6,-40 0,-45Z" fill="#8b2e3b" transform="rotate(180)"/>
+      <path d="M0,-45 Q6,-40 0,-35 Q-6,-40 0,-45Z" fill="#8b2e3b" transform="rotate(225)"/>
+      <path d="M0,-45 Q6,-40 0,-35 Q-6,-40 0,-45Z" fill="#8b2e3b" transform="rotate(270)"/>
+      <path d="M0,-45 Q6,-40 0,-35 Q-6,-40 0,-45Z" fill="#8b2e3b" transform="rotate(315)"/>
+    </g>
+  </svg>
   <button class="back-btn" onclick="goHome()">&#8592; Back</button>
   <h2 class="section-title">Itinerary</h2>
+  <div style="text-align:center;margin:-10px 0 16px">
+    <svg width="220" height="24" viewBox="0 0 220 24">
+      <line x1="0" y1="12" x2="75" y2="12" stroke="#d4a574" stroke-width="0.5" opacity="0.5"/>
+      <line x1="145" y1="12" x2="220" y2="12" stroke="#d4a574" stroke-width="0.5" opacity="0.5"/>
+      <path d="M85,12 Q95,3 110,12 Q125,21 135,12" fill="none" stroke="#8b2e3b" stroke-width="1" opacity="0.45"/>
+      <circle cx="110" cy="12" r="2.5" fill="#d4a574" opacity="0.5"/>
+      <circle cx="90" cy="8" r="1.2" fill="#8b2e3b" opacity="0.25"/>
+      <circle cx="130" cy="16" r="1.2" fill="#8b2e3b" opacity="0.25"/>
+    </svg>
+  </div>
   <p style="text-align:center; margin-bottom:30px; font-size:0.95rem; color:var(--muted-brown);">Wedding Day &middot; January 18, 2027</p>
 
   <div class="ceremony-event">
@@ -602,8 +738,60 @@
 
 <!-- ===== SEATING CHART ===== -->
 <div id="seating" class="section-page">
+  <svg class="section-bg-mandala" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <g transform="translate(100,100)">
+      <circle r="95" fill="none" stroke="#8b2e3b" stroke-width="0.4"/>
+      <circle r="85" fill="none" stroke="#8b2e3b" stroke-width="0.3"/>
+      <circle r="70" fill="none" stroke="#8b2e3b" stroke-width="0.5"/>
+      <circle r="50" fill="none" stroke="#d4a574" stroke-width="0.5"/>
+      <circle r="30" fill="none" stroke="#d4a574" stroke-width="0.5"/>
+      <circle r="12" fill="none" stroke="#8b2e3b" stroke-width="0.4"/>
+      <path d="M0,-88 Q12,-75 0,-62 Q-12,-75 0,-88Z" fill="#8b2e3b"/>
+      <path d="M0,-88 Q12,-75 0,-62 Q-12,-75 0,-88Z" fill="#8b2e3b" transform="rotate(30)"/>
+      <path d="M0,-88 Q12,-75 0,-62 Q-12,-75 0,-88Z" fill="#8b2e3b" transform="rotate(60)"/>
+      <path d="M0,-88 Q12,-75 0,-62 Q-12,-75 0,-88Z" fill="#8b2e3b" transform="rotate(90)"/>
+      <path d="M0,-88 Q12,-75 0,-62 Q-12,-75 0,-88Z" fill="#8b2e3b" transform="rotate(120)"/>
+      <path d="M0,-88 Q12,-75 0,-62 Q-12,-75 0,-88Z" fill="#8b2e3b" transform="rotate(150)"/>
+      <path d="M0,-88 Q12,-75 0,-62 Q-12,-75 0,-88Z" fill="#8b2e3b" transform="rotate(180)"/>
+      <path d="M0,-88 Q12,-75 0,-62 Q-12,-75 0,-88Z" fill="#8b2e3b" transform="rotate(210)"/>
+      <path d="M0,-88 Q12,-75 0,-62 Q-12,-75 0,-88Z" fill="#8b2e3b" transform="rotate(240)"/>
+      <path d="M0,-88 Q12,-75 0,-62 Q-12,-75 0,-88Z" fill="#8b2e3b" transform="rotate(270)"/>
+      <path d="M0,-88 Q12,-75 0,-62 Q-12,-75 0,-88Z" fill="#8b2e3b" transform="rotate(300)"/>
+      <path d="M0,-88 Q12,-75 0,-62 Q-12,-75 0,-88Z" fill="#8b2e3b" transform="rotate(330)"/>
+      <path d="M0,-65 Q8,-57 0,-49 Q-8,-57 0,-65Z" fill="#d4a574" transform="rotate(15)"/>
+      <path d="M0,-65 Q8,-57 0,-49 Q-8,-57 0,-65Z" fill="#d4a574" transform="rotate(45)"/>
+      <path d="M0,-65 Q8,-57 0,-49 Q-8,-57 0,-65Z" fill="#d4a574" transform="rotate(75)"/>
+      <path d="M0,-65 Q8,-57 0,-49 Q-8,-57 0,-65Z" fill="#d4a574" transform="rotate(105)"/>
+      <path d="M0,-65 Q8,-57 0,-49 Q-8,-57 0,-65Z" fill="#d4a574" transform="rotate(135)"/>
+      <path d="M0,-65 Q8,-57 0,-49 Q-8,-57 0,-65Z" fill="#d4a574" transform="rotate(165)"/>
+      <path d="M0,-65 Q8,-57 0,-49 Q-8,-57 0,-65Z" fill="#d4a574" transform="rotate(195)"/>
+      <path d="M0,-65 Q8,-57 0,-49 Q-8,-57 0,-65Z" fill="#d4a574" transform="rotate(225)"/>
+      <path d="M0,-65 Q8,-57 0,-49 Q-8,-57 0,-65Z" fill="#d4a574" transform="rotate(255)"/>
+      <path d="M0,-65 Q8,-57 0,-49 Q-8,-57 0,-65Z" fill="#d4a574" transform="rotate(285)"/>
+      <path d="M0,-65 Q8,-57 0,-49 Q-8,-57 0,-65Z" fill="#d4a574" transform="rotate(315)"/>
+      <path d="M0,-65 Q8,-57 0,-49 Q-8,-57 0,-65Z" fill="#d4a574" transform="rotate(345)"/>
+      <path d="M0,-45 Q6,-40 0,-35 Q-6,-40 0,-45Z" fill="#8b2e3b"/>
+      <path d="M0,-45 Q6,-40 0,-35 Q-6,-40 0,-45Z" fill="#8b2e3b" transform="rotate(45)"/>
+      <path d="M0,-45 Q6,-40 0,-35 Q-6,-40 0,-45Z" fill="#8b2e3b" transform="rotate(90)"/>
+      <path d="M0,-45 Q6,-40 0,-35 Q-6,-40 0,-45Z" fill="#8b2e3b" transform="rotate(135)"/>
+      <path d="M0,-45 Q6,-40 0,-35 Q-6,-40 0,-45Z" fill="#8b2e3b" transform="rotate(180)"/>
+      <path d="M0,-45 Q6,-40 0,-35 Q-6,-40 0,-45Z" fill="#8b2e3b" transform="rotate(225)"/>
+      <path d="M0,-45 Q6,-40 0,-35 Q-6,-40 0,-45Z" fill="#8b2e3b" transform="rotate(270)"/>
+      <path d="M0,-45 Q6,-40 0,-35 Q-6,-40 0,-45Z" fill="#8b2e3b" transform="rotate(315)"/>
+    </g>
+  </svg>
   <button class="back-btn" onclick="goHome()">&#8592; Back</button>
   <h2 class="section-title">Seating Chart</h2>
+  <div style="text-align:center;margin:-10px 0 16px">
+    <svg width="220" height="24" viewBox="0 0 220 24">
+      <line x1="0" y1="12" x2="75" y2="12" stroke="#d4a574" stroke-width="0.5" opacity="0.5"/>
+      <line x1="145" y1="12" x2="220" y2="12" stroke="#d4a574" stroke-width="0.5" opacity="0.5"/>
+      <path d="M85,12 Q95,3 110,12 Q125,21 135,12" fill="none" stroke="#8b2e3b" stroke-width="1" opacity="0.45"/>
+      <circle cx="110" cy="12" r="2.5" fill="#d4a574" opacity="0.5"/>
+      <circle cx="90" cy="8" r="1.2" fill="#8b2e3b" opacity="0.25"/>
+      <circle cx="130" cy="16" r="1.2" fill="#8b2e3b" opacity="0.25"/>
+    </svg>
+  </div>
   <p style="text-align:center; margin-bottom:18px; font-size:0.95rem; color:var(--muted-brown);">Reception Seating &middot; Villa Siena</p>
 
   <!-- Search bar -->
@@ -665,8 +853,60 @@
 
 <!-- ===== MENU ===== -->
 <div id="menu" class="section-page">
+  <svg class="section-bg-mandala" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <g transform="translate(100,100)">
+      <circle r="95" fill="none" stroke="#8b2e3b" stroke-width="0.4"/>
+      <circle r="85" fill="none" stroke="#8b2e3b" stroke-width="0.3"/>
+      <circle r="70" fill="none" stroke="#8b2e3b" stroke-width="0.5"/>
+      <circle r="50" fill="none" stroke="#d4a574" stroke-width="0.5"/>
+      <circle r="30" fill="none" stroke="#d4a574" stroke-width="0.5"/>
+      <circle r="12" fill="none" stroke="#8b2e3b" stroke-width="0.4"/>
+      <path d="M0,-88 Q12,-75 0,-62 Q-12,-75 0,-88Z" fill="#8b2e3b"/>
+      <path d="M0,-88 Q12,-75 0,-62 Q-12,-75 0,-88Z" fill="#8b2e3b" transform="rotate(30)"/>
+      <path d="M0,-88 Q12,-75 0,-62 Q-12,-75 0,-88Z" fill="#8b2e3b" transform="rotate(60)"/>
+      <path d="M0,-88 Q12,-75 0,-62 Q-12,-75 0,-88Z" fill="#8b2e3b" transform="rotate(90)"/>
+      <path d="M0,-88 Q12,-75 0,-62 Q-12,-75 0,-88Z" fill="#8b2e3b" transform="rotate(120)"/>
+      <path d="M0,-88 Q12,-75 0,-62 Q-12,-75 0,-88Z" fill="#8b2e3b" transform="rotate(150)"/>
+      <path d="M0,-88 Q12,-75 0,-62 Q-12,-75 0,-88Z" fill="#8b2e3b" transform="rotate(180)"/>
+      <path d="M0,-88 Q12,-75 0,-62 Q-12,-75 0,-88Z" fill="#8b2e3b" transform="rotate(210)"/>
+      <path d="M0,-88 Q12,-75 0,-62 Q-12,-75 0,-88Z" fill="#8b2e3b" transform="rotate(240)"/>
+      <path d="M0,-88 Q12,-75 0,-62 Q-12,-75 0,-88Z" fill="#8b2e3b" transform="rotate(270)"/>
+      <path d="M0,-88 Q12,-75 0,-62 Q-12,-75 0,-88Z" fill="#8b2e3b" transform="rotate(300)"/>
+      <path d="M0,-88 Q12,-75 0,-62 Q-12,-75 0,-88Z" fill="#8b2e3b" transform="rotate(330)"/>
+      <path d="M0,-65 Q8,-57 0,-49 Q-8,-57 0,-65Z" fill="#d4a574" transform="rotate(15)"/>
+      <path d="M0,-65 Q8,-57 0,-49 Q-8,-57 0,-65Z" fill="#d4a574" transform="rotate(45)"/>
+      <path d="M0,-65 Q8,-57 0,-49 Q-8,-57 0,-65Z" fill="#d4a574" transform="rotate(75)"/>
+      <path d="M0,-65 Q8,-57 0,-49 Q-8,-57 0,-65Z" fill="#d4a574" transform="rotate(105)"/>
+      <path d="M0,-65 Q8,-57 0,-49 Q-8,-57 0,-65Z" fill="#d4a574" transform="rotate(135)"/>
+      <path d="M0,-65 Q8,-57 0,-49 Q-8,-57 0,-65Z" fill="#d4a574" transform="rotate(165)"/>
+      <path d="M0,-65 Q8,-57 0,-49 Q-8,-57 0,-65Z" fill="#d4a574" transform="rotate(195)"/>
+      <path d="M0,-65 Q8,-57 0,-49 Q-8,-57 0,-65Z" fill="#d4a574" transform="rotate(225)"/>
+      <path d="M0,-65 Q8,-57 0,-49 Q-8,-57 0,-65Z" fill="#d4a574" transform="rotate(255)"/>
+      <path d="M0,-65 Q8,-57 0,-49 Q-8,-57 0,-65Z" fill="#d4a574" transform="rotate(285)"/>
+      <path d="M0,-65 Q8,-57 0,-49 Q-8,-57 0,-65Z" fill="#d4a574" transform="rotate(315)"/>
+      <path d="M0,-65 Q8,-57 0,-49 Q-8,-57 0,-65Z" fill="#d4a574" transform="rotate(345)"/>
+      <path d="M0,-45 Q6,-40 0,-35 Q-6,-40 0,-45Z" fill="#8b2e3b"/>
+      <path d="M0,-45 Q6,-40 0,-35 Q-6,-40 0,-45Z" fill="#8b2e3b" transform="rotate(45)"/>
+      <path d="M0,-45 Q6,-40 0,-35 Q-6,-40 0,-45Z" fill="#8b2e3b" transform="rotate(90)"/>
+      <path d="M0,-45 Q6,-40 0,-35 Q-6,-40 0,-45Z" fill="#8b2e3b" transform="rotate(135)"/>
+      <path d="M0,-45 Q6,-40 0,-35 Q-6,-40 0,-45Z" fill="#8b2e3b" transform="rotate(180)"/>
+      <path d="M0,-45 Q6,-40 0,-35 Q-6,-40 0,-45Z" fill="#8b2e3b" transform="rotate(225)"/>
+      <path d="M0,-45 Q6,-40 0,-35 Q-6,-40 0,-45Z" fill="#8b2e3b" transform="rotate(270)"/>
+      <path d="M0,-45 Q6,-40 0,-35 Q-6,-40 0,-45Z" fill="#8b2e3b" transform="rotate(315)"/>
+    </g>
+  </svg>
   <button class="back-btn" onclick="goHome()">&#8592; Back</button>
   <h2 class="section-title">Menu</h2>
+  <div style="text-align:center;margin:-10px 0 16px">
+    <svg width="220" height="24" viewBox="0 0 220 24">
+      <line x1="0" y1="12" x2="75" y2="12" stroke="#d4a574" stroke-width="0.5" opacity="0.5"/>
+      <line x1="145" y1="12" x2="220" y2="12" stroke="#d4a574" stroke-width="0.5" opacity="0.5"/>
+      <path d="M85,12 Q95,3 110,12 Q125,21 135,12" fill="none" stroke="#8b2e3b" stroke-width="1" opacity="0.45"/>
+      <circle cx="110" cy="12" r="2.5" fill="#d4a574" opacity="0.5"/>
+      <circle cx="90" cy="8" r="1.2" fill="#8b2e3b" opacity="0.25"/>
+      <circle cx="130" cy="16" r="1.2" fill="#8b2e3b" opacity="0.25"/>
+    </svg>
+  </div>
   <div style="max-width:500px; margin:0 auto;">
 
     <!-- Cocktail Hour -->
@@ -738,6 +978,16 @@
 <div id="livestream" class="section-page">
   <button class="back-btn" onclick="goHome()">&#8592; Back</button>
   <h2 class="section-title">Livestream</h2>
+  <div style="text-align:center;margin:-10px 0 16px">
+    <svg width="220" height="24" viewBox="0 0 220 24">
+      <line x1="0" y1="12" x2="75" y2="12" stroke="#d4a574" stroke-width="0.5" opacity="0.5"/>
+      <line x1="145" y1="12" x2="220" y2="12" stroke="#d4a574" stroke-width="0.5" opacity="0.5"/>
+      <path d="M85,12 Q95,3 110,12 Q125,21 135,12" fill="none" stroke="#8b2e3b" stroke-width="1" opacity="0.45"/>
+      <circle cx="110" cy="12" r="2.5" fill="#d4a574" opacity="0.5"/>
+      <circle cx="90" cy="8" r="1.2" fill="#8b2e3b" opacity="0.25"/>
+      <circle cx="130" cy="16" r="1.2" fill="#8b2e3b" opacity="0.25"/>
+    </svg>
+  </div>
   <div class="placeholder-note">Livestream link will be shared closer to the wedding date.</div>
 </div>
 
@@ -745,6 +995,16 @@
 <div id="photos" class="section-page">
   <button class="back-btn" onclick="goHome()">&#8592; Back</button>
   <h2 class="section-title">Photos</h2>
+  <div style="text-align:center;margin:-10px 0 16px">
+    <svg width="220" height="24" viewBox="0 0 220 24">
+      <line x1="0" y1="12" x2="75" y2="12" stroke="#d4a574" stroke-width="0.5" opacity="0.5"/>
+      <line x1="145" y1="12" x2="220" y2="12" stroke="#d4a574" stroke-width="0.5" opacity="0.5"/>
+      <path d="M85,12 Q95,3 110,12 Q125,21 135,12" fill="none" stroke="#8b2e3b" stroke-width="1" opacity="0.45"/>
+      <circle cx="110" cy="12" r="2.5" fill="#d4a574" opacity="0.5"/>
+      <circle cx="90" cy="8" r="1.2" fill="#8b2e3b" opacity="0.25"/>
+      <circle cx="130" cy="16" r="1.2" fill="#8b2e3b" opacity="0.25"/>
+    </svg>
+  </div>
   <div style="text-align:center; max-width:500px; margin:20px auto 0;">
     <div style="font-size:3rem; margin-bottom:12px;">📸</div>
     <p style="color:var(--muted-brown); line-height:1.7; margin-bottom:24px; font-size:0.95rem;">Help us relive every special moment! Share your photos and videos from the celebration in our shared album. Every angle, every smile, every dance move — we want to see it all.</p>
@@ -757,6 +1017,16 @@
 <div id="registry" class="section-page">
   <button class="back-btn" onclick="goHome()">&#8592; Back</button>
   <h2 class="section-title">Registry</h2>
+  <div style="text-align:center;margin:-10px 0 16px">
+    <svg width="220" height="24" viewBox="0 0 220 24">
+      <line x1="0" y1="12" x2="75" y2="12" stroke="#d4a574" stroke-width="0.5" opacity="0.5"/>
+      <line x1="145" y1="12" x2="220" y2="12" stroke="#d4a574" stroke-width="0.5" opacity="0.5"/>
+      <path d="M85,12 Q95,3 110,12 Q125,21 135,12" fill="none" stroke="#8b2e3b" stroke-width="1" opacity="0.45"/>
+      <circle cx="110" cy="12" r="2.5" fill="#d4a574" opacity="0.5"/>
+      <circle cx="90" cy="8" r="1.2" fill="#8b2e3b" opacity="0.25"/>
+      <circle cx="130" cy="16" r="1.2" fill="#8b2e3b" opacity="0.25"/>
+    </svg>
+  </div>
   <p style="text-align:center; margin-bottom:20px; color:var(--muted-brown); font-size:0.95rem;">Your presence is the greatest gift. But if you'd like to celebrate us with something extra:</p>
   <div style="text-align:center;">
     <a class="registry-link" href="https://www.theknot.com/us/heli-trivedi-and-kiran-kumar-jan-2027/registry" target="_blank">View Our Registry</a>
@@ -784,6 +1054,8 @@
     document.getElementById('main-footer').style.display = 'block';
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
+
+
 
 
   var seatingData = {
