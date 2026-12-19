@@ -1219,6 +1219,10 @@
     <!-- Questions Tab -->
     <div id="bet-tab-questions">
       <div id="bet-questions-list" class="betting-loading">Loading questions...</div>
+      <div id="submit-all-area" style="display:none; text-align:center; margin-top:20px;">
+        <div id="submit-all-msg"></div>
+        <button class="betting-btn" onclick="submitAllBets()" style="font-size:1rem; padding:12px 36px; min-width:200px;">Submit All Bets</button>
+      </div>
     </div>
 
     <!-- Leaderboard Tab -->
@@ -1535,6 +1539,10 @@
       var anySettled = betQuestions.some(function(q) { return q.status === 'settled'; });
       var lbBtn = document.getElementById('leaderboard-tab-btn');
       if (lbBtn) lbBtn.style.display = anySettled ? '' : 'none';
+      // Show Submit All button if there are open questions without bets
+      var hasUnbet = betQuestions.some(function(q) { return q.status === 'open' && !guestBets[q.id]; });
+      var submitArea = document.getElementById('submit-all-area');
+      if (submitArea) submitArea.style.display = hasUnbet ? 'block' : 'none';
     } catch (err) {
       container.innerHTML = '<p class="betting-msg error">Failed to load questions. Please refresh.</p>';
     }
@@ -1572,7 +1580,6 @@
         '<button class="bet-chip" onclick="setBetAmount(\'' + q.id + '\', 250)">250</button>' +
         '<input type="number" id="bet-amt-' + q.id + '" value="100" min="1" max="' + (currentGuest ? currentGuest.credits_remaining : 1000) + '">' +
         '</div>' +
-        '<button class="betting-btn" onclick="placeBet(\'' + q.id + '\')" style="margin-top:8px; font-size:0.9rem; padding:8px 24px;">Place Bet</button>' +
         '<div id="bet-msg-' + q.id + '"></div>' +
         '</div>';
     } else if (hasBet) {
@@ -1603,36 +1610,65 @@
     document.getElementById('bet-amt-' + qId).value = amount;
   }
 
-  async function placeBet(qId) {
+  async function submitAllBets() {
     if (!sb || !currentGuest) return;
-    const option = selectedOptions[qId];
-    if (!option) { showBetMsg('bet-msg-' + qId, 'Pick an option first!', 'error'); return; }
+    var submitMsg = document.getElementById('submit-all-msg');
 
-    const amount = parseInt(document.getElementById('bet-amt-' + qId).value);
-    if (!amount || amount < 1) { showBetMsg('bet-msg-' + qId, 'Enter a valid amount.', 'error'); return; }
-    if (amount > currentGuest.credits_remaining) { showBetMsg('bet-msg-' + qId, 'Not enough laddus!', 'error'); return; }
-
-    try {
-      const { data, error } = await sb.rpc('place_bet', {
-        p_guest_id: currentGuest.id,
-        p_question_id: qId,
-        p_selected_option: option,
-        p_amount: amount
-      });
-
-      if (error) { showBetMsg('bet-msg-' + qId, error.message || 'Error placing bet.', 'error'); return; }
-      
-      const result = data;
-      if (result && result.success) {
-        currentGuest.credits_remaining = result.credits_remaining;
-        updateCreditsDisplay();
-        loadQuestions();
-      } else {
-        showBetMsg('bet-msg-' + qId, (result && result.error) || 'Error placing bet.', 'error');
+    // Collect all questions that have a selection but no existing bet
+    var pending = [];
+    betQuestions.forEach(function(q) {
+      if (q.status === 'open' && !guestBets[q.id] && selectedOptions[q.id]) {
+        var amtEl = document.getElementById('bet-amt-' + q.id);
+        var amount = amtEl ? parseInt(amtEl.value) : 100;
+        pending.push({ qId: q.id, option: selectedOptions[q.id], amount: amount || 100, text: q.question_text });
       }
-    } catch (err) {
-      showBetMsg('bet-msg-' + qId, 'Connection error. Try again.', 'error');
+    });
+
+    if (pending.length === 0) {
+      if (submitMsg) submitMsg.innerHTML = '<div class="betting-msg error">Select your predictions first! Pick an option and set a wager for each question.</div>';
+      return;
     }
+
+    // Check total doesn't exceed credits
+    var totalWager = pending.reduce(function(s, p) { return s + p.amount; }, 0);
+    if (totalWager > currentGuest.credits_remaining) {
+      if (submitMsg) submitMsg.innerHTML = '<div class="betting-msg error">Total wager (' + totalWager + ') exceeds your laddus (' + currentGuest.credits_remaining + '). Lower some wagers!</div>';
+      return;
+    }
+
+    if (submitMsg) submitMsg.innerHTML = '<div class="betting-msg">Submitting ' + pending.length + ' bet' + (pending.length > 1 ? 's' : '') + '...</div>';
+
+    var success = 0;
+    var errors = [];
+    for (var i = 0; i < pending.length; i++) {
+      var p = pending[i];
+      try {
+        var resp = await sb.rpc('place_bet', {
+          p_guest_id: currentGuest.id,
+          p_question_id: p.qId,
+          p_selected_option: p.option,
+          p_amount: p.amount
+        });
+        if (resp.error) {
+          errors.push(p.text + ': ' + (resp.error.message || 'failed'));
+        } else if (resp.data && resp.data.success) {
+          currentGuest.credits_remaining = resp.data.credits_remaining;
+          success++;
+        } else {
+          errors.push(p.text + ': ' + ((resp.data && resp.data.error) || 'failed'));
+        }
+      } catch (err) {
+        errors.push(p.text + ': connection error');
+      }
+    }
+
+    updateCreditsDisplay();
+    if (errors.length > 0) {
+      if (submitMsg) submitMsg.innerHTML = '<div class="betting-msg error">' + success + ' placed, ' + errors.length + ' failed. ' + errors.join('; ') + '</div>';
+    } else {
+      if (submitMsg) submitMsg.innerHTML = '<div class="betting-msg success">All ' + success + ' bets placed!</div>';
+    }
+    loadQuestions();
   }
 
   async function loadLeaderboard() {
