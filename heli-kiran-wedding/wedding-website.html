@@ -590,7 +590,31 @@
 .betting-loading {
   text-align: center; padding: 30px; color: var(--muted-brown);
 }
-</style>
+
+
+    /* Admin Panel */
+    .admin-trigger { position: absolute; top: 12px; right: 12px; background: none; border: none; font-size: 1.1rem; opacity: 0.25; cursor: pointer; padding: 4px; }
+    .admin-trigger:hover { opacity: 0.6; }
+    .admin-overlay { display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.6); z-index:1000; justify-content:center; align-items:center; }
+    .admin-overlay.active { display:flex; }
+    .admin-panel { background:#faf6f1; border-radius:16px; padding:24px; max-width:500px; width:90%; max-height:85vh; overflow-y:auto; position:relative; }
+    .admin-panel h3 { font-family:'Cormorant Garamond',serif; color:var(--maroon); margin:0 0 16px; font-size:1.4rem; }
+    .admin-close { position:absolute; top:12px; right:16px; background:none; border:none; font-size:1.3rem; cursor:pointer; color:var(--muted-brown); }
+    .admin-pwd-input { width:100%; padding:10px 14px; border:1px solid var(--light-gold); border-radius:8px; font-size:0.95rem; margin-bottom:12px; background:#fff; }
+    .admin-q-card { background:#fff; border:1px solid var(--light-gold); border-radius:12px; padding:16px; margin-bottom:12px; }
+    .admin-q-card h4 { font-family:'Cormorant Garamond',serif; color:var(--brown); margin:0 0 10px; font-size:1.05rem; }
+    .admin-q-card.settled { opacity:0.6; border-color:#a8d5a2; }
+    .admin-q-card.settled h4::after { content:' \2713'; color:#4a9; }
+    .admin-opt-btn { display:inline-block; padding:6px 14px; margin:3px; border-radius:20px; border:1px solid var(--light-gold); background:#faf6f1; cursor:pointer; font-size:0.85rem; transition:all 0.2s; }
+    .admin-opt-btn:hover { border-color:var(--gold); }
+    .admin-opt-btn.selected { background:var(--maroon); color:#fff; border-color:var(--maroon); }
+    .admin-settle-btn { display:block; width:100%; padding:10px; margin-top:10px; background:var(--maroon); color:#fff; border:none; border-radius:8px; font-size:0.9rem; cursor:pointer; font-family:'Lora',serif; }
+    .admin-settle-btn:disabled { background:#ccc; cursor:not-allowed; }
+    .admin-settle-all { display:block; width:100%; padding:14px; margin-top:8px; background:linear-gradient(135deg, var(--maroon), var(--gold)); color:#fff; border:none; border-radius:10px; font-size:1rem; cursor:pointer; font-family:'Cormorant Garamond',serif; font-weight:600; letter-spacing:0.5px; }
+    .admin-msg { text-align:center; padding:8px; font-size:0.85rem; border-radius:8px; margin-bottom:12px; }
+    .admin-msg.success { background:#e8f5e9; color:#2e7d32; }
+    .admin-msg.error { background:#fce4ec; color:#c62828; }
+  </style>
 </head>
 <body>
 
@@ -1155,6 +1179,7 @@
 <section id="betting" class="section-page">
   <button class="back-btn" onclick="goHome()">&#8592; Back</button>
   <h2 class="section-title">Wedding Bets</h2>
+      <button class="admin-trigger" onclick="showAdminLogin()" title="Admin">&#128274;</button>
   <div style="text-align:center;margin:-10px 0 16px">
     <svg width="220" height="24" viewBox="0 0 220 24">
       <line x1="0" y1="12" x2="75" y2="12" stroke="#d4a574" stroke-width="0.5" opacity="0.5"/>
@@ -1206,7 +1231,30 @@
       <button class="betting-btn secondary" onclick="betLogout()" style="font-size:0.85rem; padding:8px 20px;">Switch Player</button>
     </div>
   </div>
-</section>
+
+    <!-- Admin Panel Overlay -->
+    <div id="admin-overlay" class="admin-overlay" onclick="if(event.target===this)closeAdmin()">
+      <div class="admin-panel">
+        <button class="admin-close" onclick="closeAdmin()">&times;</button>
+        
+        <!-- Password Screen -->
+        <div id="admin-pwd-screen">
+          <h3>&#128274; Admin Access</h3>
+          <input type="password" id="admin-pwd" class="admin-pwd-input" placeholder="Enter admin password" onkeydown="if(event.key==='Enter')adminLogin()">
+          <button class="admin-settle-btn" onclick="adminLogin()">Unlock</button>
+          <div id="admin-pwd-msg"></div>
+        </div>
+        
+        <!-- Questions Screen -->
+        <div id="admin-questions-screen" style="display:none;">
+          <h3>&#9878; Settle Questions</h3>
+          <div id="admin-pwd-msg2"></div>
+          <div id="admin-q-list"></div>
+          <button class="admin-settle-all" onclick="adminSettleAll()">Settle All Selected</button>
+        </div>
+      </div>
+    </div>
+    </section>
 
 <!-- Footer -->
 <div class="footer" id="main-footer">
@@ -1322,6 +1370,14 @@
       html += '</ul></div>';
     });
     container.innerHTML = html;
+    // Event delegation for admin option buttons
+    container.querySelectorAll('.admin-opt-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var qId = this.getAttribute('data-qid');
+        var opt = this.getAttribute('data-opt');
+        adminSelectOption(qId, this, opt);
+      });
+    });
   }
 
   function showTable(id) {
@@ -1385,7 +1441,7 @@
           if (error.message.includes('unique') || error.code === '23505') {
             showBetMsg('bet-login-msg', 'Name already taken. Try your full name.', 'error');
           } else {
-            showBetMsg('bet-login-msg', 'Error joining. Please try again.', 'error');
+            showBetMsg('bet-login-msg', 'Error: ' + (error.message || error.code || JSON.stringify(error)), 'error');
           }
           return;
         }
@@ -1401,7 +1457,7 @@
       updateCreditsDisplay();
       loadQuestions();
     } catch (err) {
-      showBetMsg('bet-login-msg', 'Connection error. Please try again.', 'error');
+      showBetMsg('bet-login-msg', 'Connection error: ' + (err.message || String(err)), 'error');
     }
   }
 
@@ -1596,6 +1652,145 @@
   function showBetMsg(elId, msg, type) {
     const el = document.getElementById(elId);
     if (el) el.innerHTML = '<div class="betting-msg ' + type + '">' + msg + '</div>';
+  }
+
+  
+
+  // ===== ADMIN PANEL =====
+  let adminPassword = null;
+  let adminSelections = {};
+
+  function showAdminLogin() {
+    if (!sb) initSupabase();
+    document.getElementById('admin-overlay').classList.add('active');
+    document.getElementById('admin-pwd-screen').style.display = 'block';
+    document.getElementById('admin-questions-screen').style.display = 'none';
+    document.getElementById('admin-pwd').value = '';
+    document.getElementById('admin-pwd').focus();
+  }
+
+  function closeAdmin() {
+    document.getElementById('admin-overlay').classList.remove('active');
+  }
+
+  async function adminLogin() {
+    const pwd = document.getElementById('admin-pwd').value.trim();
+    if (!pwd) return;
+    
+    // Test password by trying to settle a fake question (will fail but validates pwd)
+    // Actually, let's just store it and verify when settling
+    adminPassword = pwd;
+    
+    // Load questions for admin
+    await loadAdminQuestions();
+    
+    document.getElementById('admin-pwd-screen').style.display = 'none';
+    document.getElementById('admin-questions-screen').style.display = 'block';
+  }
+
+  async function loadAdminQuestions() {
+    const { data: qs } = await sb.from('questions').select('*').order('sort_order');
+    if (!qs) return;
+    
+    const container = document.getElementById('admin-q-list');
+    adminSelections = {};
+    
+    const raceLabels = {
+      1: 'RACE 1 | THE ARRIVAL', 2: 'RACE 1 | THE ARRIVAL', 3: 'RACE 1 | THE ARRIVAL',
+      4: 'RACE 2 | THE MAIN EVENT', 5: 'RACE 2 | THE MAIN EVENT',
+      6: 'RACE 3 | THE VOWS', 7: 'RACE 3 | THE VOWS', 8: 'RACE 3 | THE VOWS',
+      9: 'RACE 4 | THE BIG KNOTS', 10: 'RACE 4 | THE BIG KNOTS'
+    };
+    const raceStarts = [1, 4, 6, 9];
+    
+    let html = '';
+    qs.forEach(function(q) {
+      const isSettled = q.status === 'settled';
+      const opts = q.options || [];
+      
+      if (raceStarts.includes(q.sort_order)) {
+        html += '<div style="font-family:Cormorant Garamond,serif; color:var(--gold); font-size:0.85rem; font-weight:600; letter-spacing:1px; margin:16px 0 8px; text-transform:uppercase;">' + raceLabels[q.sort_order] + '</div>';
+      }
+      
+      html += '<div class="admin-q-card' + (isSettled ? ' settled' : '') + '" id="admin-q-' + q.id + '">';
+      html += '<h4>' + q.question_text + '</h4>';
+      
+      if (isSettled) {
+        html += '<div style="font-size:0.85rem; color:#4a9;">Settled: ' + q.correct_option + '</div>';
+      } else {
+        opts.forEach(function(opt) {
+          html += '<button class="admin-opt-btn" data-qid="' + q.id + '" data-opt="' + opt.replace(/"/g, '&quot;') + '">' + opt + '</button>';
+        });
+      }
+      
+      html += '</div>';
+    });
+    
+    container.innerHTML = html;
+    // Event delegation for admin option buttons
+    container.querySelectorAll('.admin-opt-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var qId = this.getAttribute('data-qid');
+        var opt = this.getAttribute('data-opt');
+        adminSelectOption(qId, this, opt);
+      });
+    });
+  }
+
+  function adminSelectOption(qId, btn, option) {
+    // Deselect siblings
+    var card = btn.parentElement;
+    card.querySelectorAll('.admin-opt-btn').forEach(function(b) { b.classList.remove('selected'); });
+    btn.classList.add('selected');
+    adminSelections[qId] = option;
+  }
+
+  async function adminSettleAll() {
+    var keys = Object.keys(adminSelections);
+    if (keys.length === 0) {
+      showAdminMsg('admin-pwd-msg2', 'Select correct answers first.', 'error');
+      return;
+    }
+    
+    var settled = 0;
+    var errors = [];
+    
+    for (var i = 0; i < keys.length; i++) {
+      var qId = keys[i];
+      var opt = adminSelections[qId];
+      
+      var resp = await sb.rpc('admin_settle_question', {
+        p_question_id: qId,
+        p_correct_option: opt,
+        p_password: adminPassword
+      });
+      
+      if (resp.error) {
+        errors.push(resp.error.message);
+      } else if (resp.data && resp.data.success === false) {
+        errors.push(resp.data.error || 'Failed');
+        break;
+      } else {
+        settled++;
+        var card = document.getElementById('admin-q-' + qId);
+        if (card) { card.classList.add('settled'); }
+      }
+    }
+    
+    if (errors.length > 0) {
+      showAdminMsg('admin-pwd-msg2', errors[0], 'error');
+    } else {
+      showAdminMsg('admin-pwd-msg2', settled + ' question(s) settled! Leaderboard updated.', 'success');
+      adminSelections = {};
+      await loadAdminQuestions();
+      loadQuestions();
+    }
+  }
+
+  function showAdminMsg(elId, msg, type) {
+    var el = document.getElementById(elId);
+    if (el) { el.innerHTML = '<div class="admin-msg ' + type + '">' + msg + '</div>'; }
+    setTimeout(function() { if (el) el.innerHTML = ''; }, 5000);
   }
 
   // Auto-login on section open
