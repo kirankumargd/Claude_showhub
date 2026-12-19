@@ -1167,7 +1167,7 @@
   </div>
 
   <p style="text-align:center; color:var(--muted-brown); font-size:0.95rem; margin-bottom:20px;">
-    Think you know Heli & Kiran? Put your fake credits where your mouth is!
+    Think you know Heli & Kiran? Put your laddus where your mouth is! &#127852;
   </p>
 
   <!-- LOGIN VIEW -->
@@ -1176,13 +1176,13 @@
     <input class="betting-input" id="bet-guest-name" type="text" placeholder="Your full name" autocomplete="off">
     <div id="bet-login-msg"></div>
     <button class="betting-btn" onclick="betLogin()">Join the Game</button>
-    <p style="font-size:0.8rem; color:var(--muted-brown); margin-top:10px;">First time? You'll get 1,000 credits to bet with!</p>
+    <p style="font-size:0.8rem; color:var(--muted-brown); margin-top:10px;">First time? You'll get 1,000 laddus to bet with!</p>
   </div>
 
   <!-- GAME VIEW (hidden until login) -->
   <div id="bet-game" class="betting-game" style="display:none;">
     <div class="credits-display">
-      <div class="credits-label">Your Credits</div>
+      <div class="credits-label">Your Laddus &#127852;</div>
       <div class="credits-amount" id="bet-credits">1,000</div>
     </div>
 
@@ -1214,9 +1214,139 @@
   Heli & Kiran &middot; January 18, 2027
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+  function showSection(id) {
+    document.getElementById('home-page').style.display = 'none';
+    document.getElementById('main-footer').style.display = 'none';
+    document.querySelectorAll('.section-page').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 
-  // ===== BETTING GAME =====
+  function goHome() {
+    document.querySelectorAll('.section-page').forEach(s => s.classList.remove('active'));
+    document.getElementById('home-page').style.display = 'block';
+    document.getElementById('main-footer').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+
+
+
+  var seatingData = {
+    'sweetheart': { name: 'Sweetheart Table', guests: ['Heli Trivedi', 'Kiran Kumar'] },
+    1: { name: 'Table 1', guests: ['Tushar Trivedi', 'Heena Trivedi', 'Dhruva Trivedi', 'Dhuraimani', 'Shobaamani', 'Sanjana', 'Raghuram Ramkrishnan', 'Indhu Raghuram', 'Sai Sasthik Raghuram'] },
+    2: { name: 'Table 2', guests: ['Prakarsh Gurmule', 'Sofia Hidalgo', 'Omar Takadoum', "Omar's Girlfriend", 'Shahrukh Khan', 'Lauren Markham', 'Max Madden', 'David Akerman'] },
+    3: { name: 'Table 3', guests: ['Sanjiv Suresh', 'Sai Karthik', 'Sumanth Kodandaram', 'Suganda Pitchiah', 'Sathya Ravichandran', 'Raavi Sathya', 'Santosh Guntakandla', 'Sandhya Gaddam'] },
+    4: { name: 'Table 4', guests: ['Prathmesh Tare', 'Devansh Bhatia', 'Nitin Umredkar', 'Krishna Vishnumolakala', 'Abhilash Watpade', 'Mukul Shinde', 'Vitasta Pawar', 'Hridhay'] },
+    5: { name: 'Table 5', guests: ['Kingsley Abhishek', 'Justin Dinius', 'Erica Dinius', 'Joanne Truong', 'Erica Pratt', 'Vamsi', 'Harshitha Koneru', "Matt O'Donnell"] },
+    6: { name: 'Table 6', guests: ['Sarfraz Ahmad', 'Karen Ahmad', 'Kevin Cao', 'Editha Parcasio', 'Tanya Martinez', 'Felipe Martinez', 'Tuan Nguyen', "Tuan's Guest"] },
+    7: { name: 'Table 7', guests: ['Leo Cota', 'Pilar Cota', 'Angel Soto', 'Maria Molleda', 'Laurent Dijon', 'Huguette Dijon', 'Marino', 'Yareli'] },
+    8: { name: 'Table 8', guests: ['Andrew Lopez', 'Paula Henao', 'Ylian Cota', 'Giovanni Castanon'] }
+  };
+
+  function clearHighlights() {
+    document.querySelectorAll('.floor-table').forEach(function(el) { el.classList.remove('active'); });
+    var sh = document.getElementById('ft-sweetheart');
+    if (sh) sh.style.boxShadow = '0 3px 12px rgba(139,46,59,0.3)';
+  }
+
+  function highlightTable(tableId) {
+    clearHighlights();
+    if (tableId === 'sweetheart') {
+      var sh = document.getElementById('ft-sweetheart');
+      if (sh) sh.style.boxShadow = '0 0 0 3px var(--gold), 0 3px 12px rgba(139,46,59,0.3)';
+    } else {
+      var el = document.getElementById('ft-' + tableId);
+      if (el) el.classList.add('active');
+    }
+  }
+
+  function searchGuest(query) {
+    var resultDiv = document.getElementById('search-result');
+    if (!query || query.trim().length < 2) {
+      resultDiv.style.display = 'none';
+      clearHighlights();
+      return;
+    }
+    var q = query.toLowerCase().trim();
+    var matches = [];
+    var keys = ['sweetheart',1,2,3,4,5,6,7,8];
+    keys.forEach(function(k) {
+      var t = seatingData[k];
+      t.guests.forEach(function(g) {
+        if (g.toLowerCase().indexOf(q) !== -1) {
+          matches.push({ guest: g, table: t.name, tableId: k });
+        }
+      });
+    });
+    if (matches.length === 0) {
+      clearHighlights();
+      resultDiv.innerHTML = '<p style="font-size:0.88rem; color:var(--muted-brown); margin:0;">No matching guest found</p>';
+      resultDiv.style.display = 'block';
+    } else if (matches.length <= 4) {
+      if (matches.length === 1) { highlightTable(matches[0].tableId); }
+      else {
+        var ids = matches.map(function(m){return m.tableId;});
+        var allSame = ids.every(function(id){return id === ids[0];});
+        if (allSame) highlightTable(ids[0]); else clearHighlights();
+      }
+      var html = '';
+      matches.forEach(function(m) {
+        html += '<div style="padding:8px 0; border-bottom:1px solid rgba(212,165,116,0.15); cursor:pointer;" onclick="highlightTable(' + (typeof m.tableId === 'string' ? "'" + m.tableId + "'" : m.tableId) + ');showTable(' + (typeof m.tableId === 'string' ? "'" + m.tableId + "'" : m.tableId) + ')">';
+        html += '<p style="font-size:0.95rem; color:var(--brown); margin:0 0 2px; font-weight:600;">' + m.guest + '</p>';
+        html += '<p style="font-size:0.82rem; color:var(--maroon); margin:0;">&#9679; ' + m.table + '</p>';
+        html += '</div>';
+      });
+      resultDiv.innerHTML = html;
+      resultDiv.style.display = 'block';
+    } else {
+      clearHighlights();
+      resultDiv.innerHTML = '<p style="font-size:0.88rem; color:var(--muted-brown); margin:0;">Keep typing to narrow results (' + matches.length + ' matches)</p>';
+      resultDiv.style.display = 'block';
+    }
+  }
+
+  function renderAllTables() {
+    var container = document.getElementById('seating-all-tables');
+    if (!container) return;
+    var html = '';
+    var keys = ['sweetheart',1,2,3,4,5,6,7,8];
+    keys.forEach(function(k) {
+      var t = seatingData[k];
+      html += '<div class="seating-card"><h4>' + t.name + '</h4><ul>';
+      t.guests.forEach(function(g) {
+        html += '<li>' + g + '</li>';
+      });
+      html += '</ul></div>';
+    });
+    container.innerHTML = html;
+  }
+
+  function showTable(id) {
+    var t = seatingData[id];
+    if (!t) return;
+    var inner = document.getElementById('table-detail-inner');
+    var h2 = '<h3 style="font-family:Cormorant Garamond,serif; font-size:1.15rem; color:var(--maroon); margin-bottom:12px; letter-spacing:0.05em;">' + t.name + '</h3>';
+    h2 += '<ul style="list-style:none; padding:0; margin:0;">';
+    t.guests.forEach(function(g) {
+      h2 += '<li style="font-size:0.92rem; color:var(--brown); padding:4px 0; border-bottom:1px solid rgba(212,165,116,0.15);">' + g + '</li>';
+    });
+    h2 += '</ul>';
+    inner.innerHTML = h2;
+    document.getElementById('table-detail').style.display = 'block';
+    document.getElementById('table-detail').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function hideTable() {
+    document.getElementById('table-detail').style.display = 'none';
+    clearHighlights();
+  }
+
+  renderAllTables();
+
+// ===== BETTING GAME =====
   const SUPABASE_URL = 'https://ssoqliocipqdrqcprxco.supabase.co';
   const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNzb3FsaW9jaXBxZHJxY3ByeGNvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2ODM5ODgsImV4cCI6MjExMzI1OTk4OH0.P3NQPkxlM2VEGW2go8DxQj-t6-SJklhvNr4-yWm1LjA';
   let sb;
@@ -1352,7 +1482,7 @@
       if (isSettled && q.correct_option === opt) cls += ' correct';
       if (isSettled && hasBet && bet.selected_option === opt && bet.selected_option !== q.correct_option) cls += ' wrong';
       if (hasBet || isClosed || isSettled) extra = ' disabled';
-      return '<button class="' + cls + '"' + extra + ' onclick="selectOption('' + q.id + '', this, '' + opt.replace(/'/g, "\'") + '')">' + opt + '</button>';
+      return '<button class="' + cls + '"' + extra + ' onclick="selectOption(\'' + q.id + '\', this, \'' + opt.replace(/'/g, "\\'") + '\')">' + opt + '</button>';
     }).join('');
 
     let betArea = '';
@@ -1360,12 +1490,12 @@
       betArea = '<div id="bet-area-' + q.id + '" style="display:none;">' +
         '<div class="bet-amount-row">' +
         '<span style="font-size:0.85rem;color:var(--muted-brown);">Wager:</span>' +
-        '<button class="bet-chip" onclick="setBetAmount('' + q.id + '', 50)">50</button>' +
-        '<button class="bet-chip" onclick="setBetAmount('' + q.id + '', 100)">100</button>' +
-        '<button class="bet-chip" onclick="setBetAmount('' + q.id + '', 250)">250</button>' +
+        '<button class="bet-chip" onclick="setBetAmount(\'' + q.id + '\', 50)">50</button>' +
+        '<button class="bet-chip" onclick="setBetAmount(\'' + q.id + '\', 100)">100</button>' +
+        '<button class="bet-chip" onclick="setBetAmount(\'' + q.id + '\', 250)">250</button>' +
         '<input type="number" id="bet-amt-' + q.id + '" value="100" min="1" max="' + (currentGuest ? currentGuest.credits_remaining : 1000) + '">' +
         '</div>' +
-        '<button class="betting-btn" onclick="placeBet('' + q.id + '')" style="margin-top:8px; font-size:0.9rem; padding:8px 24px;">Place Bet</button>' +
+        '<button class="betting-btn" onclick="placeBet(\'' + q.id + '\')" style="margin-top:8px; font-size:0.9rem; padding:8px 24px;">Place Bet</button>' +
         '<div id="bet-msg-' + q.id + '"></div>' +
         '</div>';
     } else if (hasBet) {
@@ -1403,7 +1533,7 @@
 
     const amount = parseInt(document.getElementById('bet-amt-' + qId).value);
     if (!amount || amount < 1) { showBetMsg('bet-msg-' + qId, 'Enter a valid amount.', 'error'); return; }
-    if (amount > currentGuest.credits_remaining) { showBetMsg('bet-msg-' + qId, 'Not enough credits!', 'error'); return; }
+    if (amount > currentGuest.credits_remaining) { showBetMsg('bet-msg-' + qId, 'Not enough laddus!', 'error'); return; }
 
     try {
       const { data, error } = await sb.rpc('place_bet', {
@@ -1477,138 +1607,6 @@
       if (!currentGuest) betAutoLogin();
     }
   };
-
-  </script>
-<script>
-  function showSection(id) {
-    document.getElementById('home-page').style.display = 'none';
-    document.getElementById('main-footer').style.display = 'none';
-    document.querySelectorAll('.section-page').forEach(s => s.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  function goHome() {
-    document.querySelectorAll('.section-page').forEach(s => s.classList.remove('active'));
-    document.getElementById('home-page').style.display = 'block';
-    document.getElementById('main-footer').style.display = 'block';
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-
-
-
-  var seatingData = {
-    'sweetheart': { name: 'Sweetheart Table', guests: ['Heli Trivedi', 'Kiran Kumar'] },
-    1: { name: 'Table 1', guests: ['Tushar Trivedi', 'Heena Trivedi', 'Dhruva Trivedi', 'Dhuraimani', 'Shobaamani', 'Sanjana', 'Raghuram Ramkrishnan', 'Indhu Raghuram', 'Sai Sasthik Raghuram'] },
-    2: { name: 'Table 2', guests: ['Prakarsh Gurmule', 'Sofia Hidalgo', 'Omar Takadoum', "Omar's Girlfriend", 'Shahrukh Khan', 'Lauren Markham', 'Max Madden', 'David Akerman'] },
-    3: { name: 'Table 3', guests: ['Sanjiv Suresh', 'Sai Karthik', 'Sumanth Kodandaram', 'Suganda Pitchiah', 'Sathya Ravichandran', 'Raavi Sathya', 'Santosh Guntakandla', 'Sandhya Gaddam'] },
-    4: { name: 'Table 4', guests: ['Prathmesh Tare', 'Devansh Bhatia', 'Nitin Umredkar', 'Krishna Vishnumolakala', 'Abhilash Watpade', 'Mukul Shinde', 'Vitasta Pawar', 'Hridhay'] },
-    5: { name: 'Table 5', guests: ['Kingsley Abhishek', 'Justin Dinius', 'Erica Dinius', 'Joanne Truong', 'Erica Pratt', 'Vamsi', 'Harshitha Koneru', "Matt O'Donnell"] },
-    6: { name: 'Table 6', guests: ['Sarfraz Ahmad', 'Karen Ahmad', 'Kevin Cao', 'Editha Parcasio', 'Tanya Martinez', 'Felipe Martinez', 'Tuan Nguyen', "Tuan's Guest"] },
-    7: { name: 'Table 7', guests: ['Leo Cota', 'Pilar Cota', 'Angel Soto', 'Maria Molleda', 'Laurent Dijon', 'Huguette Dijon', 'Marino', 'Yareli'] },
-    8: { name: 'Table 8', guests: ['Andrew Lopez', 'Paula Henao', 'Ylian Cota', 'Giovanni Castanon'] }
-  };
-
-  function clearHighlights() {
-    document.querySelectorAll('.floor-table').forEach(function(el) { el.classList.remove('active'); });
-    var sh = document.getElementById('ft-sweetheart');
-    if (sh) sh.style.boxShadow = '0 3px 12px rgba(139,46,59,0.3)';
-  }
-
-  function highlightTable(tableId) {
-    clearHighlights();
-    if (tableId === 'sweetheart') {
-      var sh = document.getElementById('ft-sweetheart');
-      if (sh) sh.style.boxShadow = '0 0 0 3px var(--gold), 0 3px 12px rgba(139,46,59,0.3)';
-    } else {
-      var el = document.getElementById('ft-' + tableId);
-      if (el) el.classList.add('active');
-    }
-  }
-
-  function searchGuest(query) {
-    var resultDiv = document.getElementById('search-result');
-    if (!query || query.trim().length < 2) {
-      resultDiv.style.display = 'none';
-      clearHighlights();
-      return;
-    }
-    var q = query.toLowerCase().trim();
-    var matches = [];
-    var keys = ['sweetheart',1,2,3,4,5,6,7,8];
-    keys.forEach(function(k) {
-      var t = seatingData[k];
-      t.guests.forEach(function(g) {
-        if (g.toLowerCase().indexOf(q) !== -1) {
-          matches.push({ guest: g, table: t.name, tableId: k });
-        }
-      });
-    });
-    if (matches.length === 0) {
-      clearHighlights();
-      resultDiv.innerHTML = '<p style="font-size:0.88rem; color:var(--muted-brown); margin:0;">No matching guest found</p>';
-      resultDiv.style.display = 'block';
-    } else if (matches.length <= 4) {
-      if (matches.length === 1) { highlightTable(matches[0].tableId); }
-      else {
-        var ids = matches.map(function(m){return m.tableId;});
-        var allSame = ids.every(function(id){return id === ids[0];});
-        if (allSame) highlightTable(ids[0]); else clearHighlights();
-      }
-      var html = '';
-      matches.forEach(function(m) {
-        html += '<div style="padding:8px 0; border-bottom:1px solid rgba(212,165,116,0.15); cursor:pointer;" onclick="highlightTable(' + (typeof m.tableId === 'string' ? "'" + m.tableId + "'" : m.tableId) + ');showTable(' + (typeof m.tableId === 'string' ? "'" + m.tableId + "'" : m.tableId) + ')">';
-        html += '<p style="font-size:0.95rem; color:var(--brown); margin:0 0 2px; font-weight:600;">' + m.guest + '</p>';
-        html += '<p style="font-size:0.82rem; color:var(--maroon); margin:0;">&#9679; ' + m.table + '</p>';
-        html += '</div>';
-      });
-      resultDiv.innerHTML = html;
-      resultDiv.style.display = 'block';
-    } else {
-      clearHighlights();
-      resultDiv.innerHTML = '<p style="font-size:0.88rem; color:var(--muted-brown); margin:0;">Keep typing to narrow results (' + matches.length + ' matches)</p>';
-      resultDiv.style.display = 'block';
-    }
-  }
-
-  function renderAllTables() {
-    var container = document.getElementById('seating-all-tables');
-    if (!container) return;
-    var html = '';
-    var keys = ['sweetheart',1,2,3,4,5,6,7,8];
-    keys.forEach(function(k) {
-      var t = seatingData[k];
-      html += '<div class="seating-card"><h4>' + t.name + '</h4><ul>';
-      t.guests.forEach(function(g) {
-        html += '<li>' + g + '</li>';
-      });
-      html += '</ul></div>';
-    });
-    container.innerHTML = html;
-  }
-
-  function showTable(id) {
-    var t = seatingData[id];
-    if (!t) return;
-    var inner = document.getElementById('table-detail-inner');
-    var h2 = '<h3 style="font-family:Cormorant Garamond,serif; font-size:1.15rem; color:var(--maroon); margin-bottom:12px; letter-spacing:0.05em;">' + t.name + '</h3>';
-    h2 += '<ul style="list-style:none; padding:0; margin:0;">';
-    t.guests.forEach(function(g) {
-      h2 += '<li style="font-size:0.92rem; color:var(--brown); padding:4px 0; border-bottom:1px solid rgba(212,165,116,0.15);">' + g + '</li>';
-    });
-    h2 += '</ul>';
-    inner.innerHTML = h2;
-    document.getElementById('table-detail').style.display = 'block';
-    document.getElementById('table-detail').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }
-
-  function hideTable() {
-    document.getElementById('table-detail').style.display = 'none';
-    clearHighlights();
-  }
-
-  renderAllTables();
 </script>
 
 </body>
