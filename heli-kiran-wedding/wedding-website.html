@@ -474,6 +474,122 @@
     color: #b8a898;
     font-style: italic;
   }
+
+/* ===== BETTING GAME STYLES ===== */
+.betting-login, .betting-game { text-align: center; }
+.betting-input {
+  width: 100%; max-width: 300px; padding: 14px 18px; margin: 8px auto; display: block;
+  border: 1.5px solid var(--light-gold); border-radius: 10px; font-family: 'Lora', serif;
+  font-size: 1rem; background: rgba(255,255,255,0.7); color: var(--brown);
+  outline: none; transition: border-color 0.3s;
+}
+.betting-input:focus { border-color: var(--maroon); }
+.betting-btn {
+  display: inline-block; padding: 12px 32px; margin: 8px 6px;
+  background: var(--maroon); color: #fff; border: none; border-radius: 25px;
+  font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 600;
+  cursor: pointer; transition: all 0.3s; letter-spacing: 0.5px;
+}
+.betting-btn:hover, .betting-btn:active { background: #a3374a; transform: scale(1.03); }
+.betting-btn.secondary { background: transparent; color: var(--maroon); border: 1.5px solid var(--maroon); }
+.betting-btn.secondary:hover { background: rgba(139,46,59,0.08); }
+.betting-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+.credits-display {
+  background: linear-gradient(135deg, rgba(139,46,59,0.08) 0%, rgba(212,165,116,0.12) 100%);
+  border: 1px solid var(--light-gold); border-radius: 14px; padding: 14px 20px;
+  margin: 16px auto; max-width: 320px; text-align: center;
+}
+.credits-amount { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 700; color: var(--maroon); }
+.credits-label { font-size: 0.8rem; color: var(--muted-brown); text-transform: uppercase; letter-spacing: 1px; }
+
+.question-card {
+  background: rgba(255,255,255,0.6); border: 1px solid var(--light-gold);
+  border-radius: 14px; padding: 20px; margin: 16px 0; text-align: left;
+  transition: all 0.3s;
+}
+.question-card.settled { opacity: 0.7; }
+.question-text {
+  font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 600;
+  color: var(--brown); margin-bottom: 12px;
+}
+.question-status {
+  display: inline-block; font-size: 0.7rem; padding: 3px 10px; border-radius: 12px;
+  text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;
+}
+.question-status.open { background: rgba(76,175,80,0.12); color: #2e7d32; }
+.question-status.closed { background: rgba(255,152,0,0.12); color: #e65100; }
+.question-status.settled { background: rgba(139,46,59,0.12); color: var(--maroon); }
+
+.option-btn {
+  display: block; width: 100%; padding: 11px 16px; margin: 6px 0;
+  background: rgba(250,246,241,0.8); border: 1.5px solid var(--light-gold);
+  border-radius: 10px; font-family: 'Lora', serif; font-size: 0.9rem;
+  color: var(--brown); cursor: pointer; transition: all 0.2s; text-align: left;
+}
+.option-btn:hover { border-color: var(--maroon); background: rgba(139,46,59,0.05); }
+.option-btn.selected { border-color: var(--maroon); background: rgba(139,46,59,0.1); font-weight: 600; }
+.option-btn.correct { border-color: #2e7d32; background: rgba(76,175,80,0.12); }
+.option-btn.wrong { border-color: #c62828; background: rgba(198,40,40,0.08); opacity: 0.6; }
+.option-btn:disabled { cursor: default; }
+
+.bet-amount-row {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  margin: 12px 0 6px; flex-wrap: wrap;
+}
+.bet-amount-row input {
+  width: 90px; padding: 8px 12px; border: 1.5px solid var(--light-gold);
+  border-radius: 8px; font-family: 'Lora', serif; font-size: 1rem;
+  text-align: center; background: rgba(255,255,255,0.7); color: var(--brown);
+}
+.bet-chip {
+  padding: 6px 14px; border-radius: 16px; border: 1px solid var(--light-gold);
+  background: rgba(255,255,255,0.5); font-size: 0.8rem; color: var(--muted-brown);
+  cursor: pointer; transition: all 0.2s;
+}
+.bet-chip:hover, .bet-chip.active { background: rgba(139,46,59,0.08); border-color: var(--maroon); color: var(--maroon); }
+
+.bet-placed-badge {
+  display: inline-block; padding: 4px 12px; border-radius: 12px;
+  background: rgba(139,46,59,0.1); color: var(--maroon); font-size: 0.8rem;
+  font-weight: 600; margin-top: 8px;
+}
+
+.leaderboard-table {
+  width: 100%; border-collapse: collapse; margin: 12px 0;
+}
+.leaderboard-table th {
+  font-family: 'Cormorant Garamond', serif; font-size: 0.85rem;
+  color: var(--muted-brown); text-transform: uppercase; letter-spacing: 1px;
+  padding: 8px 6px; border-bottom: 1.5px solid var(--light-gold); text-align: left;
+}
+.leaderboard-table td {
+  padding: 10px 6px; border-bottom: 1px solid rgba(232,213,184,0.4);
+  font-size: 0.9rem; color: var(--brown);
+}
+.leaderboard-table tr:first-child td { font-weight: 700; color: var(--maroon); }
+.rank-medal { font-size: 1.1rem; }
+
+.tab-row {
+  display: flex; gap: 0; margin: 16px 0 20px; border-bottom: 1.5px solid var(--light-gold);
+}
+.tab-btn {
+  flex: 1; padding: 10px 8px; border: none; background: none;
+  font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 600;
+  color: var(--muted-brown); cursor: pointer; border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+}
+.tab-btn.active { color: var(--maroon); border-bottom-color: var(--maroon); }
+
+.betting-msg {
+  padding: 10px 16px; border-radius: 10px; margin: 10px 0; font-size: 0.9rem;
+}
+.betting-msg.error { background: rgba(198,40,40,0.08); color: #c62828; }
+.betting-msg.success { background: rgba(76,175,80,0.08); color: #2e7d32; }
+
+.betting-loading {
+  text-align: center; padding: 30px; color: var(--muted-brown);
+}
 </style>
 </head>
 <body>
@@ -524,6 +640,7 @@
     <a class="nav-btn" onclick="showSection('registry')">Registry</a>
     <a class="nav-btn" onclick="showSection('livestream')">Livestream</a>
     <a class="nav-btn" onclick="showSection('photos')">Photo Album</a>
+    <a class="nav-btn" onclick="showSection('betting')" style="background:linear-gradient(135deg, #8b2e3b 0%, #d4a574 100%); color:#fff;">&#127922; Wedding Bets</a>
   </nav>
 </div>
 
@@ -1033,12 +1150,335 @@
   </div>
 </div>
 
+
+<!-- ===== BETTING GAME ===== -->
+<section id="betting" class="section-page">
+  <button class="back-btn" onclick="goHome()">&#8592; Back</button>
+  <h2 class="section-title">Wedding Bets</h2>
+  <div style="text-align:center;margin:-10px 0 16px">
+    <svg width="220" height="24" viewBox="0 0 220 24">
+      <line x1="0" y1="12" x2="75" y2="12" stroke="#d4a574" stroke-width="0.5" opacity="0.5"/>
+      <line x1="145" y1="12" x2="220" y2="12" stroke="#d4a574" stroke-width="0.5" opacity="0.5"/>
+      <path d="M85,12 Q95,3 110,12 Q125,21 135,12" fill="none" stroke="#8b2e3b" stroke-width="1" opacity="0.45"/>
+      <circle cx="110" cy="12" r="2.5" fill="#d4a574" opacity="0.5"/>
+      <circle cx="90" cy="8" r="1.2" fill="#8b2e3b" opacity="0.25"/>
+      <circle cx="130" cy="16" r="1.2" fill="#8b2e3b" opacity="0.25"/>
+    </svg>
+  </div>
+
+  <p style="text-align:center; color:var(--muted-brown); font-size:0.95rem; margin-bottom:20px;">
+    Think you know Heli & Kiran? Put your fake credits where your mouth is!
+  </p>
+
+  <!-- LOGIN VIEW -->
+  <div id="bet-login" class="betting-login">
+    <p style="color:var(--brown); font-weight:600; margin-bottom:12px;">Enter your name to play</p>
+    <input class="betting-input" id="bet-guest-name" type="text" placeholder="Your full name" autocomplete="off">
+    <div id="bet-login-msg"></div>
+    <button class="betting-btn" onclick="betLogin()">Join the Game</button>
+    <p style="font-size:0.8rem; color:var(--muted-brown); margin-top:10px;">First time? You'll get 1,000 credits to bet with!</p>
+  </div>
+
+  <!-- GAME VIEW (hidden until login) -->
+  <div id="bet-game" class="betting-game" style="display:none;">
+    <div class="credits-display">
+      <div class="credits-label">Your Credits</div>
+      <div class="credits-amount" id="bet-credits">1,000</div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tab-row">
+      <button class="tab-btn active" onclick="showBetTab('questions')">Questions</button>
+      <button class="tab-btn" onclick="showBetTab('leaderboard')">Leaderboard</button>
+    </div>
+
+    <!-- Questions Tab -->
+    <div id="bet-tab-questions">
+      <div id="bet-questions-list" class="betting-loading">Loading questions...</div>
+    </div>
+
+    <!-- Leaderboard Tab -->
+    <div id="bet-tab-leaderboard" style="display:none;">
+      <div id="bet-leaderboard" class="betting-loading">Loading leaderboard...</div>
+    </div>
+
+    <div style="margin-top:20px;">
+      <button class="betting-btn secondary" onclick="betLogout()" style="font-size:0.85rem; padding:8px 20px;">Switch Player</button>
+    </div>
+  </div>
+</section>
+
 <!-- Footer -->
 <div class="footer" id="main-footer">
   <span class="heart">&#9829;</span><br>
   Heli & Kiran &middot; January 18, 2027
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js">
+
+  // ===== BETTING GAME =====
+  const SUPABASE_URL = 'https://ssoqliocipqdrqcprxco.supabase.co';
+  const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNzb3FsaW9jaXBxZHJxY3ByeGNvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2ODM5ODgsImV4cCI6MjExMzI1OTk4OH0.P3NQPkxlM2VEGW2go8DxQj-t6-SJklhvNr4-yWm1LjA';
+  let sb;
+  let currentGuest = null;
+  let betQuestions = [];
+  let guestBets = {};
+  let selectedOptions = {};
+
+  function initSupabase() {
+    if (typeof supabase !== 'undefined' && supabase.createClient) {
+      sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    }
+  }
+
+  async function betLogin() {
+    if (!sb) initSupabase();
+    if (!sb) { showBetMsg('bet-login-msg', 'Unable to connect. Please check your internet.', 'error'); return; }
+
+    const nameInput = document.getElementById('bet-guest-name');
+    const name = nameInput.value.trim();
+    if (!name) { showBetMsg('bet-login-msg', 'Please enter your name.', 'error'); return; }
+
+    try {
+      // Try to find existing guest
+      const { data: existing } = await sb.from('guests').select('*').ilike('name', name);
+      
+      if (existing && existing.length > 0) {
+        currentGuest = existing[0];
+      } else {
+        // Create new guest
+        const { data: newGuest, error } = await sb.from('guests')
+          .insert({ name: name, display_name: name })
+          .select()
+          .single();
+        if (error) {
+          if (error.message.includes('unique') || error.code === '23505') {
+            showBetMsg('bet-login-msg', 'Name already taken. Try your full name.', 'error');
+          } else {
+            showBetMsg('bet-login-msg', 'Error joining. Please try again.', 'error');
+          }
+          return;
+        }
+        currentGuest = newGuest;
+      }
+
+      // Save to localStorage
+      localStorage.setItem('bet_guest_id', currentGuest.id);
+      localStorage.setItem('bet_guest_name', currentGuest.display_name);
+
+      document.getElementById('bet-login').style.display = 'none';
+      document.getElementById('bet-game').style.display = 'block';
+      updateCreditsDisplay();
+      loadQuestions();
+    } catch (err) {
+      showBetMsg('bet-login-msg', 'Connection error. Please try again.', 'error');
+    }
+  }
+
+  async function betAutoLogin() {
+    if (!sb) initSupabase();
+    if (!sb) return;
+
+    const savedId = localStorage.getItem('bet_guest_id');
+    if (!savedId) return;
+
+    try {
+      const { data } = await sb.from('guests').select('*').eq('id', savedId).single();
+      if (data) {
+        currentGuest = data;
+        document.getElementById('bet-login').style.display = 'none';
+        document.getElementById('bet-game').style.display = 'block';
+        updateCreditsDisplay();
+        loadQuestions();
+      }
+    } catch (err) {}
+  }
+
+  function betLogout() {
+    localStorage.removeItem('bet_guest_id');
+    localStorage.removeItem('bet_guest_name');
+    currentGuest = null;
+    document.getElementById('bet-game').style.display = 'none';
+    document.getElementById('bet-login').style.display = 'block';
+    document.getElementById('bet-guest-name').value = '';
+    document.getElementById('bet-login-msg').innerHTML = '';
+  }
+
+  function updateCreditsDisplay() {
+    if (currentGuest) {
+      document.getElementById('bet-credits').textContent = currentGuest.credits_remaining.toLocaleString();
+    }
+  }
+
+  async function loadQuestions() {
+    if (!sb) return;
+    const container = document.getElementById('bet-questions-list');
+    
+    try {
+      const { data: questions } = await sb.from('questions').select('*').order('sort_order');
+      const { data: bets } = await sb.from('bets').select('*').eq('guest_id', currentGuest.id);
+      
+      betQuestions = questions || [];
+      guestBets = {};
+      (bets || []).forEach(b => { guestBets[b.question_id] = b; });
+
+      if (betQuestions.length === 0) {
+        container.innerHTML = '<p style="color:var(--muted-brown);">No questions yet. Check back soon!</p>';
+        return;
+      }
+
+      container.innerHTML = betQuestions.map((q, i) => renderQuestion(q, i)).join('');
+    } catch (err) {
+      container.innerHTML = '<p class="betting-msg error">Failed to load questions. Please refresh.</p>';
+    }
+  }
+
+  function renderQuestion(q, index) {
+    const bet = guestBets[q.id];
+    const options = typeof q.options === 'string' ? JSON.parse(q.options) : q.options;
+    const isSettled = q.status === 'settled';
+    const isClosed = q.status === 'closed';
+    const hasBet = !!bet;
+
+    let statusHtml = '';
+    if (isSettled) statusHtml = '<span class="question-status settled">Settled</span>';
+    else if (isClosed) statusHtml = '<span class="question-status closed">Closed</span>';
+    else statusHtml = '<span class="question-status open">Open</span>';
+
+    let optionsHtml = options.map(opt => {
+      let cls = 'option-btn';
+      let extra = '';
+      if (hasBet && bet.selected_option === opt) cls += ' selected';
+      if (isSettled && q.correct_option === opt) cls += ' correct';
+      if (isSettled && hasBet && bet.selected_option === opt && bet.selected_option !== q.correct_option) cls += ' wrong';
+      if (hasBet || isClosed || isSettled) extra = ' disabled';
+      return '<button class="' + cls + '"' + extra + ' onclick="selectOption('' + q.id + '', this, '' + opt.replace(/'/g, "\'") + '')">' + opt + '</button>';
+    }).join('');
+
+    let betArea = '';
+    if (!hasBet && !isClosed && !isSettled) {
+      betArea = '<div id="bet-area-' + q.id + '" style="display:none;">' +
+        '<div class="bet-amount-row">' +
+        '<span style="font-size:0.85rem;color:var(--muted-brown);">Wager:</span>' +
+        '<button class="bet-chip" onclick="setBetAmount('' + q.id + '', 50)">50</button>' +
+        '<button class="bet-chip" onclick="setBetAmount('' + q.id + '', 100)">100</button>' +
+        '<button class="bet-chip" onclick="setBetAmount('' + q.id + '', 250)">250</button>' +
+        '<input type="number" id="bet-amt-' + q.id + '" value="100" min="1" max="' + (currentGuest ? currentGuest.credits_remaining : 1000) + '">' +
+        '</div>' +
+        '<button class="betting-btn" onclick="placeBet('' + q.id + '')" style="margin-top:8px; font-size:0.9rem; padding:8px 24px;">Place Bet</button>' +
+        '<div id="bet-msg-' + q.id + '"></div>' +
+        '</div>';
+    } else if (hasBet) {
+      let badge = '&#10003; You bet ' + bet.amount + ' on "' + bet.selected_option + '"';
+      if (isSettled) {
+        badge += bet.payout > 0 ? ' — Won ' + bet.payout + '!' : ' — Lost';
+      }
+      betArea = '<div class="bet-placed-badge">' + badge + '</div>';
+    }
+
+    return '<div class="question-card ' + (isSettled ? 'settled' : '') + '">' +
+      statusHtml +
+      '<div class="question-text">' + (index + 1) + '. ' + q.question_text + '</div>' +
+      optionsHtml + betArea + '</div>';
+  }
+
+  function selectOption(qId, btn, option) {
+    if (guestBets[qId]) return;
+    const card = btn.closest('.question-card');
+    card.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    selectedOptions[qId] = option;
+    const betArea = document.getElementById('bet-area-' + qId);
+    if (betArea) betArea.style.display = 'block';
+  }
+
+  function setBetAmount(qId, amount) {
+    document.getElementById('bet-amt-' + qId).value = amount;
+  }
+
+  async function placeBet(qId) {
+    if (!sb || !currentGuest) return;
+    const option = selectedOptions[qId];
+    if (!option) { showBetMsg('bet-msg-' + qId, 'Pick an option first!', 'error'); return; }
+
+    const amount = parseInt(document.getElementById('bet-amt-' + qId).value);
+    if (!amount || amount < 1) { showBetMsg('bet-msg-' + qId, 'Enter a valid amount.', 'error'); return; }
+    if (amount > currentGuest.credits_remaining) { showBetMsg('bet-msg-' + qId, 'Not enough credits!', 'error'); return; }
+
+    try {
+      const { data, error } = await sb.rpc('place_bet', {
+        p_guest_id: currentGuest.id,
+        p_question_id: qId,
+        p_selected_option: option,
+        p_amount: amount
+      });
+
+      if (error) { showBetMsg('bet-msg-' + qId, error.message || 'Error placing bet.', 'error'); return; }
+      
+      const result = data;
+      if (result && result.success) {
+        currentGuest.credits_remaining = result.credits_remaining;
+        updateCreditsDisplay();
+        loadQuestions();
+      } else {
+        showBetMsg('bet-msg-' + qId, (result && result.error) || 'Error placing bet.', 'error');
+      }
+    } catch (err) {
+      showBetMsg('bet-msg-' + qId, 'Connection error. Try again.', 'error');
+    }
+  }
+
+  async function loadLeaderboard() {
+    if (!sb) return;
+    const container = document.getElementById('bet-leaderboard');
+    
+    try {
+      const { data } = await sb.from('leaderboard').select('*');
+      if (!data || data.length === 0) {
+        container.innerHTML = '<p style="color:var(--muted-brown);">No players yet. Be the first!</p>';
+        return;
+      }
+
+      const sorted = data.sort((a, b) => b.total_score - a.total_score);
+      const medals = ['&#129351;', '&#129352;', '&#129353;'];
+      
+      let rows = sorted.map((p, i) => {
+        const rank = i < 3 ? '<span class="rank-medal">' + medals[i] + '</span>' : (i + 1);
+        const isMe = currentGuest && p.id === currentGuest.id;
+        const style = isMe ? ' style="background:rgba(139,46,59,0.05);"' : '';
+        return '<tr' + style + '><td>' + rank + '</td><td>' + p.display_name + (isMe ? ' (you)' : '') + '</td><td>' + p.bets_placed + '</td><td style="font-weight:600;">' + p.total_score.toLocaleString() + '</td></tr>';
+      }).join('');
+
+      container.innerHTML = '<table class="leaderboard-table"><thead><tr><th>#</th><th>Player</th><th>Bets</th><th>Score</th></tr></thead><tbody>' + rows + '</tbody></table>';
+    } catch (err) {
+      container.innerHTML = '<p class="betting-msg error">Failed to load leaderboard.</p>';
+    }
+  }
+
+  function showBetTab(tab) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+    document.getElementById('bet-tab-questions').style.display = tab === 'questions' ? 'block' : 'none';
+    document.getElementById('bet-tab-leaderboard').style.display = tab === 'leaderboard' ? 'block' : 'none';
+    if (tab === 'leaderboard') loadLeaderboard();
+  }
+
+  function showBetMsg(elId, msg, type) {
+    const el = document.getElementById(elId);
+    if (el) el.innerHTML = '<div class="betting-msg ' + type + '">' + msg + '</div>';
+  }
+
+  // Auto-login on section open
+  const origShowSection = showSection;
+  showSection = function(id) {
+    origShowSection(id);
+    if (id === 'betting') {
+      initSupabase();
+      if (!currentGuest) betAutoLogin();
+    }
+  };
+
+  </script>
 <script>
   function showSection(id) {
     document.getElementById('home-page').style.display = 'none';
