@@ -1664,9 +1664,14 @@
       } catch (err) {
         errors.push(p.text + ': connection error');
       }
+      updateCreditsDisplay();
     }
 
-    updateCreditsDisplay();
+    // Re-fetch guest to ensure credits are in sync with DB
+    try {
+      var { data: refreshed } = await sb.from('guests').select('*').eq('id', currentGuest.id).single();
+      if (refreshed) { currentGuest = refreshed; updateCreditsDisplay(); }
+    } catch(e) {}
     if (errors.length > 0) {
       if (submitMsg) submitMsg.innerHTML = '<div class="betting-msg error">' + success + ' placed, ' + errors.length + ' failed. ' + errors.join('; ') + '</div>';
     } else {
