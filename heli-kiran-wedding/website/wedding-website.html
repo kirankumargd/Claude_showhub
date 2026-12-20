@@ -1512,6 +1512,8 @@
     localStorage.removeItem('bet_guest_id');
     localStorage.removeItem('bet_guest_name');
     currentGuest = null;
+    selectedOptions = {};
+    guestBets = {};
     document.getElementById('bet-game').style.display = 'none';
     document.getElementById('bet-login').style.display = 'block';
     document.getElementById('bet-guest-name').value = '';
@@ -1763,7 +1765,8 @@
 
   function showBetTab(tab) {
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    event.target.classList.add('active');
+    var clickedBtn = document.querySelector('.tab-btn[onclick*="' + tab + '"]');
+    if (clickedBtn) clickedBtn.classList.add('active');
     document.getElementById('bet-tab-questions').style.display = tab === 'questions' ? 'block' : 'none';
     document.getElementById('bet-tab-leaderboard').style.display = tab === 'leaderboard' ? 'block' : 'none';
     if (tab === 'leaderboard') loadLeaderboard();
