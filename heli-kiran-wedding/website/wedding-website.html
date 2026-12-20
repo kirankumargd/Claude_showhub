@@ -1777,11 +1777,22 @@
     const pwd = document.getElementById('admin-pwd').value.trim();
     if (!pwd) return;
     
-    // Test password by trying to settle a fake question (will fail but validates pwd)
-    // Actually, let's just store it and verify when settling
-    adminPassword = pwd;
+    // Verify password by calling reset with it (it won't reset if we don't confirm in UI)
+    // Better: call settle with a fake ID to test password
+    try {
+      var resp = await sb.rpc('admin_settle_question', {
+        p_question_id: '00000000-0000-0000-0000-000000000000',
+        p_correct_option: 'test',
+        p_password: pwd
+      });
+      // If password is wrong, resp.data.error will say 'Invalid password'
+      if (resp.data && resp.data.error === 'Invalid password') {
+        showAdminMsg('admin-pwd-msg', 'Wrong password.', 'error');
+        return;
+      }
+    } catch(e) {}
     
-    // Load questions for admin
+    adminPassword = pwd;
     await loadAdminQuestions();
     
     document.getElementById('admin-pwd-screen').style.display = 'none';
