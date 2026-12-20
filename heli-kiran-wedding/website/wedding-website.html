@@ -1463,6 +1463,8 @@
           // Refresh guest data after reset
           const { data: refreshed } = await sb.from('guests').select('*').eq('id', currentGuest.id).single();
           if (refreshed) currentGuest = refreshed;
+          selectedOptions = {};
+          guestBets = {};
         }
       } catch (e) { /* non-fatal */ }
 
@@ -1662,6 +1664,8 @@
 
   async function submitAllBets() {
     if (!sb || !currentGuest) return;
+    var submitBtn = document.querySelector('.submit-all-btn');
+    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Submitting...'; }
     var submitMsg = document.getElementById('submit-all-msg');
 
     // Collect all questions that have a selection but no existing bet
@@ -1725,6 +1729,7 @@
     } else {
       if (submitMsg) submitMsg.innerHTML = '<div class="betting-msg success">All ' + success + ' bets placed!</div>';
     }
+    if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Submit All Bets'; }
     loadQuestions();
   }
 
