@@ -614,7 +614,44 @@
     .admin-msg { text-align:center; padding:8px; font-size:0.85rem; border-radius:8px; margin-bottom:12px; }
     .admin-msg.success { background:#e8f5e9; color:#2e7d32; }
     .admin-msg.error { background:#fce4ec; color:#c62828; }
-  </style>
+  /* ===== Wedding Bets v2 ===== */
+.bet-rules {background: rgba(232,213,184,0.3); border-radius: 12px; padding: 14px 16px; margin: 0 auto 18px; max-width: 420px; font-size: 0.88rem; color: var(--brown); line-height: 1.55;}
+.bet-playing-as {font-size: 0.85rem; color: var(--muted-brown); margin: 0 0 10px;}
+.bet-playing-as a {color: var(--maroon);}
+.wager-bar {position: fixed; left: 50%; transform: translateX(-50%); bottom: 12px; width: calc(100% - 24px); max-width: 460px; z-index: 50; border-radius: 12px; padding: 10px 14px; border: 1.5px solid var(--light-gold); background: #fbf3e6; box-shadow: 0 4px 16px rgba(94,58,46,0.18); text-align: center; box-sizing: border-box;}
+#bet-game {padding-bottom: 80px;}
+.wager-bar-text {font-size: 0.92rem; color: var(--brown); margin-bottom: 6px;}
+.wager-bar-track {height: 6px; border-radius: 3px; background: rgba(232,213,184,0.6); overflow: hidden;}
+.wager-bar-fill {height: 100%; width: 0; background: var(--gold); transition: width 0.2s, background 0.2s;}
+.wager-bar.ok {border-color: #2e7d32; background: #eef7ee;}
+.wager-bar.ok .wager-bar-text {color: #2e7d32;}
+.wager-bar.ok .wager-bar-fill {background: #2e7d32;}
+.wager-bar.over {border-color: #c62828; background: #fdeeee;}
+.wager-bar.over .wager-bar-text {color: #c62828;}
+.wager-bar.over .wager-bar-fill {background: #c62828;}
+.odds-badge {display: inline-block; background: var(--maroon); color: #fff; font-size: 0.7rem; padding: 2px 8px; border-radius: 10px; vertical-align: middle; margin-left: 6px; font-family: 'Lora', serif;}
+.bet-win-hint {text-align: center; font-size: 0.8rem; color: var(--muted-brown); min-height: 1em;}
+.submit-help {font-size: 0.82rem; color: var(--muted-brown); margin: 6px 0 0; min-height: 1em;}
+.bet-done-card {background: rgba(255,255,255,0.6); border: 1px solid var(--light-gold); border-radius: 14px; padding: 22px 18px; text-align: center;}
+.bet-done-title {font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 700; color: var(--maroon); margin-bottom: 6px;}
+.bet-done-summary {color: var(--brown); font-size: 0.95rem; margin: 0 0 14px; line-height: 1.5;}
+.pick-row {text-align: left; border-top: 1px solid rgba(232,213,184,0.6); padding: 10px 2px;}
+.pick-q {font-family: 'Cormorant Garamond', serif; font-weight: 600; color: var(--brown); font-size: 1.02rem;}
+.pick-a {font-size: 0.85rem; color: var(--muted-brown);}
+.pick-result {display: inline-block; margin-top: 4px; font-size: 0.8rem; font-weight: 600; padding: 2px 10px; border-radius: 10px;}
+.pick-result.win {background: rgba(76,175,80,0.12); color: #2e7d32;}
+.pick-result.lose {background: rgba(198,40,40,0.08); color: #c62828;}
+.pick-result.void {background: rgba(212,165,116,0.2); color: var(--brown);}
+.lb-wait {color: var(--muted-brown); text-align: center; padding: 20px 10px; line-height: 1.6;}
+.leaderboard-table tr.me td {background: rgba(139,46,59,0.06);}
+.admin-status {background: #fff; border: 1px solid var(--light-gold); border-radius: 10px; padding: 10px 12px; font-size: 0.88rem; color: var(--brown); margin-bottom: 12px;}
+.admin-race-label {font-family: 'Cormorant Garamond', serif; color: var(--gold); font-size: 0.85rem; font-weight: 600; letter-spacing: 1px; margin: 16px 0 8px; text-transform: uppercase;}
+.admin-opt-btn.void {border-style: dashed; color: var(--muted-brown);}
+.admin-opt-btn.void.selected {background: var(--muted-brown); color: #fff; border-style: solid;}
+.admin-settle-all:disabled {opacity: 0.5; cursor: not-allowed;}
+.admin-reset {background: #c0392b !important; margin-top: 14px;}
+#betting .admin-trigger {z-index: 30; position: absolute;}
+</style>
 </head>
 <body>
 
@@ -1191,74 +1228,93 @@
     Think you know Heli & Kiran? Put your laddus where your mouth is! <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="width:1.2em;height:1.2em;vertical-align:middle;display:inline-block;"><circle cx="12" cy="12" r="10" fill="#d4a574"/><circle cx="12" cy="12" r="10" fill="url(#lg)" opacity="0.4"/><defs><radialGradient id="lg"><stop offset="0%" stop-color="#f0d6a8"/><stop offset="100%" stop-color="#b8863a"/></radialGradient></defs><circle cx="8" cy="9" r="1.2" fill="#c49a5c" opacity="0.6"/><circle cx="14" cy="8" r="1" fill="#c49a5c" opacity="0.6"/><circle cx="11" cy="13" r="1.1" fill="#c49a5c" opacity="0.6"/><circle cx="15" cy="13" r="0.9" fill="#c49a5c" opacity="0.6"/><circle cx="9" cy="15" r="1" fill="#c49a5c" opacity="0.6"/><circle cx="13" cy="16" r="0.8" fill="#c49a5c" opacity="0.5"/><circle cx="7" cy="12" r="0.8" fill="#c49a5c" opacity="0.5"/><circle cx="16" cy="10" r="0.9" fill="#c49a5c" opacity="0.5"/></svg>
   </p>
 
-  <!-- LOGIN VIEW -->
-  <div id="bet-login" class="betting-login">
-    <p style="color:var(--brown); font-weight:600; margin-bottom:12px;">Enter your name to play</p>
-    <input class="betting-input" id="bet-guest-name" type="text" placeholder="Your full name" autocomplete="off">
-    <div id="bet-login-msg"></div>
-    <button class="betting-btn" onclick="betLogin()">Join the Game</button>
-    <p style="font-size:0.8rem; color:var(--muted-brown); margin-top:10px;">First time? You'll get 1,000 laddus to bet with!</p>
+  <div class="tab-row">
+    <button type="button" class="tab-btn active" data-tab="play" onclick="showBetTab('play')">Play</button>
+    <button type="button" class="tab-btn" data-tab="leaderboard" onclick="showBetTab('leaderboard')">Leaderboard</button>
   </div>
 
-  <!-- GAME VIEW (hidden until login) -->
-  <div id="bet-game" class="betting-game" style="display:none;">
-    <div style="background:rgba(232,213,184,0.3); border-radius:12px; padding:14px 16px; margin-bottom:16px; text-align:center; font-family:'Lora',serif; font-size:0.88rem; color:var(--brown); line-height:1.5;">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="width:1.2em;height:1.2em;vertical-align:middle;display:inline-block;"><circle cx="12" cy="12" r="10" fill="#d4a574"/><circle cx="12" cy="12" r="10" fill="url(#lg)" opacity="0.4"/><defs><radialGradient id="lg"><stop offset="0%" stop-color="#f0d6a8"/><stop offset="100%" stop-color="#b8863a"/></radialGradient></defs><circle cx="8" cy="9" r="1.2" fill="#c49a5c" opacity="0.6"/><circle cx="14" cy="8" r="1" fill="#c49a5c" opacity="0.6"/><circle cx="11" cy="13" r="1.1" fill="#c49a5c" opacity="0.6"/><circle cx="15" cy="13" r="0.9" fill="#c49a5c" opacity="0.6"/><circle cx="9" cy="15" r="1" fill="#c49a5c" opacity="0.6"/><circle cx="13" cy="16" r="0.8" fill="#c49a5c" opacity="0.5"/><circle cx="7" cy="12" r="0.8" fill="#c49a5c" opacity="0.5"/><circle cx="16" cy="10" r="0.9" fill="#c49a5c" opacity="0.5"/></svg> You start with <strong>1,000 laddus</strong>. Bet on what you think will happen during the ceremony &mdash; correct predictions pay <strong>2x&ndash;5x</strong> based on difficulty! Highest score wins.
-    </div>
-    <div class="credits-display">
-      <div class="credits-label">Your Laddus <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="width:1.2em;height:1.2em;vertical-align:middle;display:inline-block;"><circle cx="12" cy="12" r="10" fill="#d4a574"/><circle cx="12" cy="12" r="10" fill="url(#lg)" opacity="0.4"/><defs><radialGradient id="lg"><stop offset="0%" stop-color="#f0d6a8"/><stop offset="100%" stop-color="#b8863a"/></radialGradient></defs><circle cx="8" cy="9" r="1.2" fill="#c49a5c" opacity="0.6"/><circle cx="14" cy="8" r="1" fill="#c49a5c" opacity="0.6"/><circle cx="11" cy="13" r="1.1" fill="#c49a5c" opacity="0.6"/><circle cx="15" cy="13" r="0.9" fill="#c49a5c" opacity="0.6"/><circle cx="9" cy="15" r="1" fill="#c49a5c" opacity="0.6"/><circle cx="13" cy="16" r="0.8" fill="#c49a5c" opacity="0.5"/><circle cx="7" cy="12" r="0.8" fill="#c49a5c" opacity="0.5"/><circle cx="16" cy="10" r="0.9" fill="#c49a5c" opacity="0.5"/></svg></div>
-      <div class="credits-amount" id="bet-credits">1,000</div>
+  <div id="bet-tab-play">
+    <div id="bet-loading" class="betting-loading">Loading...</div>
+
+    <div id="bet-offline" style="display:none;" class="betting-login">
+      <p class="betting-msg error">Can't reach the game right now. Check your connection.</p>
+      <button type="button" class="betting-btn" onclick="betInit()">Try again</button>
     </div>
 
-    <!-- Tabs -->
-    <div class="tab-row">
-      <button class="tab-btn active" onclick="showBetTab('questions')">Questions</button>
-      <button class="tab-btn" id="leaderboard-tab-btn" onclick="showBetTab('leaderboard')" style="display:none;">Leaderboard</button>
+    <!-- JOIN -->
+    <div id="bet-join" class="betting-login" style="display:none;">
+      <div class="bet-rules">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="width:1.2em;height:1.2em;vertical-align:middle;display:inline-block;"><circle cx="12" cy="12" r="10" fill="#d4a574"/><circle cx="12" cy="12" r="10" fill="url(#lg)" opacity="0.4"/><defs><radialGradient id="lg"><stop offset="0%" stop-color="#f0d6a8"/><stop offset="100%" stop-color="#b8863a"/></radialGradient></defs><circle cx="8" cy="9" r="1.2" fill="#c49a5c" opacity="0.6"/><circle cx="14" cy="8" r="1" fill="#c49a5c" opacity="0.6"/><circle cx="11" cy="13" r="1.1" fill="#c49a5c" opacity="0.6"/><circle cx="15" cy="13" r="0.9" fill="#c49a5c" opacity="0.6"/><circle cx="9" cy="15" r="1" fill="#c49a5c" opacity="0.6"/><circle cx="13" cy="16" r="0.8" fill="#c49a5c" opacity="0.5"/><circle cx="7" cy="12" r="0.8" fill="#c49a5c" opacity="0.5"/><circle cx="16" cy="10" r="0.9" fill="#c49a5c" opacity="0.5"/></svg> You get <strong>1,000 laddus</strong>. Bet on as many questions as you like, from 1 to all 10, but you must use <strong>all 1,000</strong>. Right answers pay <strong>2x&ndash;5x</strong>. You submit once, and your bets are final.
+      </div>
+      <p style="color:var(--brown); font-weight:600; margin-bottom:12px;">Enter your name to play</p>
+      <input class="betting-input" id="bet-guest-name" type="text" placeholder="Your name" autocomplete="off" maxlength="40" onkeydown="if(event.key==='Enter')betLogin()">
+      <div id="bet-login-msg"></div>
+      <button type="button" class="betting-btn" id="bet-join-btn" onclick="betLogin()">Join the Game</button>
     </div>
 
-    <!-- Questions Tab -->
-    <div id="bet-tab-questions">
-      <div id="bet-questions-list" class="betting-loading">Loading questions...</div>
-      <div id="submit-all-area" style="display:none; text-align:center; margin-top:20px;">
+    <!-- BETTING -->
+    <div id="bet-game" class="betting-game" style="display:none;">
+      <p class="bet-playing-as">Playing as <strong id="bet-player-name"></strong> &middot; <a href="#" onclick="betChangeName();return false;">change name</a></p>
+      <div id="wager-bar" class="wager-bar under">
+        <div class="wager-bar-text" id="wager-bar-text"></div>
+        <div class="wager-bar-track"><div class="wager-bar-fill" id="wager-bar-fill"></div></div>
+      </div>
+      <div id="bet-questions-list"></div>
+      <div style="text-align:center; margin-top:20px;">
         <div id="submit-all-msg"></div>
-        <button class="betting-btn" onclick="submitAllBets()" style="font-size:1rem; padding:12px 36px; min-width:200px;">Submit All Bets</button>
+        <button type="button" class="betting-btn" id="submit-all-btn" onclick="submitAllBets()" style="font-size:1rem; padding:12px 36px; min-width:200px;" disabled>Submit My Bets</button>
+        <p class="submit-help" id="submit-help"></p>
       </div>
     </div>
 
-    <!-- Leaderboard Tab -->
-    <div id="bet-tab-leaderboard" style="display:none;">
-      <div id="bet-leaderboard" class="betting-loading">Loading leaderboard...</div>
+    <!-- SUBMITTED -->
+    <div id="bet-done" style="display:none;">
+      <div class="bet-done-card">
+        <div class="bet-done-title">Thank you, <span id="bet-done-name"></span>! <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="width:1.2em;height:1.2em;vertical-align:middle;display:inline-block;"><circle cx="12" cy="12" r="10" fill="#d4a574"/><circle cx="12" cy="12" r="10" fill="url(#lg)" opacity="0.4"/><defs><radialGradient id="lg"><stop offset="0%" stop-color="#f0d6a8"/><stop offset="100%" stop-color="#b8863a"/></radialGradient></defs><circle cx="8" cy="9" r="1.2" fill="#c49a5c" opacity="0.6"/><circle cx="14" cy="8" r="1" fill="#c49a5c" opacity="0.6"/><circle cx="11" cy="13" r="1.1" fill="#c49a5c" opacity="0.6"/><circle cx="15" cy="13" r="0.9" fill="#c49a5c" opacity="0.6"/><circle cx="9" cy="15" r="1" fill="#c49a5c" opacity="0.6"/><circle cx="13" cy="16" r="0.8" fill="#c49a5c" opacity="0.5"/><circle cx="7" cy="12" r="0.8" fill="#c49a5c" opacity="0.5"/><circle cx="16" cy="10" r="0.9" fill="#c49a5c" opacity="0.5"/></svg></div>
+        <p class="bet-done-summary" id="bet-done-summary"></p>
+        <div id="bet-done-picks"></div>
+        <button type="button" class="betting-btn secondary" onclick="showBetTab('leaderboard')" style="font-size:0.9rem; padding:8px 22px;">View Leaderboard</button>
+      </div>
     </div>
 
-    <div style="margin-top:20px;">
-      <button class="betting-btn secondary" onclick="betLogout()" style="font-size:0.85rem; padding:8px 20px;">Switch Player</button>
-    </div>
-
-    <div style="margin-top:16px; padding:12px 16px; background:rgba(139,46,59,0.06); border-radius:10px; text-align:center; font-family:'Lora',serif; font-size:0.82rem; color:var(--muted-brown); line-height:1.5; font-style:italic;">
-      &#128373; <strong>Pro tip:</strong> The Dealer walks among you. Look for someone who can't keep it together emotionally, can't follow a dress code from the ankles down, and has seen things in a textbook that would ruin your appetite. Compliments go a long way.
+    <!-- CLOSED -->
+    <div id="bet-closed" class="betting-login" style="display:none;">
+      <p class="lb-wait">Betting is closed. The results are in!</p>
+      <button type="button" class="betting-btn" onclick="showBetTab('leaderboard')">See the Leaderboard</button>
     </div>
   </div>
+
+  <div id="bet-tab-leaderboard" style="display:none;">
+    <div id="bet-leaderboard"></div>
+  </div>
+
+  <div style="margin-top:16px; padding:12px 16px; background:rgba(139,46,59,0.06); border-radius:10px; text-align:center; font-family:'Lora',serif; font-size:0.82rem; color:var(--muted-brown); line-height:1.5; font-style:italic;">
+      &#128373; <strong>Pro tip:</strong> The Dealer walks among you. Look for someone who can't keep it together emotionally, can't follow a dress code from the ankles down, and has seen things in a textbook that would ruin your appetite. Compliments go a long way.
+    </div>
+
 
     <!-- Admin Panel Overlay -->
     <div id="admin-overlay" class="admin-overlay" onclick="if(event.target===this)closeAdmin()">
       <div class="admin-panel">
-        <button class="admin-close" onclick="closeAdmin()">&times;</button>
-        
-        <!-- Password Screen -->
+        <button type="button" class="admin-close" onclick="closeAdmin()">&times;</button>
+
         <div id="admin-pwd-screen">
-          <h3>&#128274; Admin Access</h3>
-          <input type="password" id="admin-pwd" class="admin-pwd-input" placeholder="Enter admin password" onkeydown="if(event.key==='Enter')adminLogin()">
-          <button class="admin-settle-btn" onclick="adminLogin()">Unlock</button>
+          <h3>&#128274; Dealer Access</h3>
+          <input type="password" id="admin-pwd" class="admin-pwd-input" placeholder="Enter password" onkeydown="if(event.key==='Enter')adminLogin()">
+          <button type="button" class="admin-settle-btn" onclick="adminLogin()">Unlock</button>
           <div id="admin-pwd-msg"></div>
         </div>
-        
-        <!-- Questions Screen -->
+
         <div id="admin-questions-screen" style="display:none;">
-          <h3>&#9878; Settle Questions</h3>
+          <h3>&#9878; Dealer Panel</h3>
+          <div class="admin-status" id="admin-status"></div>
           <div id="admin-pwd-msg2"></div>
+          <p id="admin-settle-help" style="font-size:0.85rem;color:var(--muted-brown);margin:0 0 8px;">Pick the right answer for every question. If something never happened, pick <em>Void</em> and everyone's wager on it is refunded.</p>
           <div id="admin-q-list"></div>
-          <button class="admin-settle-all" onclick="adminSettleAll()">Settle All Selected</button>
-          <button class="admin-settle-all" onclick="if(confirm('FULL RESET: Delete all bets, restore 1000 laddus, reopen all questions?')){if(confirm('Cannot be undone. Really reset?')){adminResetAll();}}" style="background:#c0392b;margin-top:8px;">Reset All</button>
+          <div id="admin-settle-area">
+            <button type="button" class="admin-settle-all" id="admin-settle-btn" onclick="adminSettleAll()" disabled>Answer all questions</button>
+          </div>
+          <button type="button" class="admin-settle-all admin-reset" onclick="adminResetAll()">Reset All (start over)</button>
         </div>
       </div>
     </div>
@@ -1410,385 +1466,361 @@
 
   renderAllTables();
 
-// ===== BETTING GAME =====
+// ===== BETTING GAME (v2: one submission of exactly 1000 laddus) =====
   const SUPABASE_URL = 'https://ssoqliocipqdrqcprxco.supabase.co';
   const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNzb3FsaW9jaXBxZHJxY3ByeGNvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2ODM5ODgsImV4cCI6MjExMzI1OTk4OH0.P3NQPkxlM2VEGW2go8DxQj-t6-SJklhvNr4-yWm1LjA';
-  let sb;
-  let currentGuest = null;
+  const TOTAL_LADDUS = 1000;
+  const STORE_KEY = 'bet_guest_id';
+  let sb = null;
+  let currentGuest = null;      // { id, display_name }
   let betQuestions = [];
-  let guestBets = {};
-  let selectedOptions = {};
+  let picks = {};               // questionId -> { option, amount }
+  let gameStatus = 'open';
+  let betSubmitting = false;
 
   function initSupabase() {
+    if (sb) return sb;
     if (typeof supabase !== 'undefined' && supabase.createClient) {
       sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
     }
+    return sb;
   }
 
-  async function betLogin() {
-    if (!sb) initSupabase();
-    if (!sb) { showBetMsg('bet-login-msg', 'Unable to connect. Please check your internet.', 'error'); return; }
-
-    const nameInput = document.getElementById('bet-guest-name');
-    const name = nameInput.value.trim();
-    if (!name) { showBetMsg('bet-login-msg', 'Please enter your name.', 'error'); return; }
-
-    try {
-      // Try to find existing guest
-      const { data: existing } = await sb.from('guests').select('*').ilike('name', name);
-      
-      if (existing && existing.length > 0) {
-        currentGuest = existing[0];
-      } else {
-        // Create new guest
-        const { data: newGuest, error } = await sb.from('guests')
-          .insert({ name: name, display_name: name })
-          .select()
-          .single();
-        if (error) {
-          if (error.message.includes('unique') || error.code === '23505') {
-            showBetMsg('bet-login-msg', 'Name already taken. Try your full name.', 'error');
-          } else {
-            showBetMsg('bet-login-msg', 'Error: ' + (error.message || error.code || JSON.stringify(error)), 'error');
-          }
-          return;
-        }
-        currentGuest = newGuest;
-      }
-
-      // Daily reset check (midnight MST)
-      try {
-        const { data: wasReset } = await sb.rpc('check_and_reset_guest', { p_guest_id: currentGuest.id });
-        if (wasReset) {
-          // Refresh guest data after reset
-          const { data: refreshed } = await sb.from('guests').select('*').eq('id', currentGuest.id).single();
-          if (refreshed) currentGuest = refreshed;
-          selectedOptions = {};
-          guestBets = {};
-        }
-      } catch (e) { /* non-fatal */ }
-
-      // Save to localStorage
-      localStorage.setItem('bet_guest_id', currentGuest.id);
-      localStorage.setItem('bet_guest_name', currentGuest.display_name);
-
-      document.getElementById('bet-login').style.display = 'none';
-      document.getElementById('bet-game').style.display = 'block';
-      updateCreditsDisplay();
-      loadQuestions();
-    } catch (err) {
-      showBetMsg('bet-login-msg', 'Connection error: ' + (err.message || String(err)), 'error');
-    }
-  }
-
-  async function betAutoLogin() {
-    if (!sb) initSupabase();
-    if (!sb) return;
-
-    const savedId = localStorage.getItem('bet_guest_id');
-    if (!savedId) return;
-
-    try {
-      const { data } = await sb.from('guests').select('*').eq('id', savedId).single();
-      if (data) {
-        currentGuest = data;
-        // Daily reset check (midnight MST)
-        try {
-          const { data: wasReset } = await sb.rpc('check_and_reset_guest', { p_guest_id: currentGuest.id });
-          if (wasReset) {
-            const { data: refreshed } = await sb.from('guests').select('*').eq('id', currentGuest.id).single();
-            if (refreshed) currentGuest = refreshed;
-          }
-        } catch (e) { /* non-fatal */ }
-        document.getElementById('bet-login').style.display = 'none';
-        document.getElementById('bet-game').style.display = 'block';
-        updateCreditsDisplay();
-        loadQuestions();
-      }
-    } catch (err) {}
-  }
-
-  function betLogout() {
-    localStorage.removeItem('bet_guest_id');
-    localStorage.removeItem('bet_guest_name');
-    currentGuest = null;
-    selectedOptions = {};
-    guestBets = {};
-    document.getElementById('bet-game').style.display = 'none';
-    document.getElementById('bet-login').style.display = 'block';
-    document.getElementById('bet-guest-name').value = '';
-    document.getElementById('bet-login-msg').innerHTML = '';
-  }
-
-  function getPendingTotal() {
-    var total = 0;
-    betQuestions.forEach(function(q) {
-      if (q.status === 'open' && !guestBets[q.id] && selectedOptions[q.id] && (parseInt(document.getElementById('bet-amt-' + q.id).value) || 0) > 0) {
-        var amtEl = document.getElementById('bet-amt-' + q.id);
-        total += amtEl ? (parseInt(amtEl.value) || 100) : 100;
-      }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
-    return total;
   }
+  function fmt(n) { return Number(n || 0).toLocaleString(); }
+  function storeGet() { try { return localStorage.getItem(STORE_KEY); } catch (e) { return null; } }
+  function storeSet(v) { try { localStorage.setItem(STORE_KEY, v); } catch (e) {} }
+  function storeClear() { try { localStorage.removeItem(STORE_KEY); localStorage.removeItem('bet_guest_name'); } catch (e) {} }
 
-  function updateCreditsDisplay() {
-    if (!currentGuest) return;
-    var pending = getPendingTotal();
-    var available = currentGuest.credits_remaining - pending;
-    var el = document.getElementById('bet-credits');
-    if (pending > 0) {
-      el.innerHTML = available.toLocaleString() + ' <span style="font-size:0.75em;opacity:0.7;">(' + pending.toLocaleString() + ' pending)</span>';
-      el.style.color = available < 0 ? '#c0392b' : '';
-    } else {
-      el.textContent = currentGuest.credits_remaining.toLocaleString();
-      el.style.color = '';
-    }
-  }
-
-  async function loadQuestions() {
-    if (!sb) return;
-    const container = document.getElementById('bet-questions-list');
-    
-    try {
-      const { data: questions } = await sb.from('questions').select('*').order('sort_order');
-      var bets = [];
-      if (currentGuest) {
-        var betsResp = await sb.from('bets').select('*').eq('guest_id', currentGuest.id);
-        bets = betsResp.data || [];
-      }
-      
-      betQuestions = questions || [];
-      guestBets = {};
-      selectedOptions = {};
-      bets.forEach(b => { guestBets[b.question_id] = b; });
-
-      if (betQuestions.length === 0) {
-        container.innerHTML = '<p style="color:var(--muted-brown);">No questions yet. Check back soon!</p>';
-        return;
-      }
-
-      container.innerHTML = betQuestions.map((q, i) => renderQuestion(q, i)).join('');
-      // Show leaderboard tab only if at least one question is settled
-      var anySettled = betQuestions.some(function(q) { return q.status === 'settled'; });
-      var lbBtn = document.getElementById('leaderboard-tab-btn');
-      if (lbBtn) lbBtn.style.display = anySettled ? '' : 'none';
-      // Show Submit All button if there are open questions without bets
-      var hasUnbet = betQuestions.some(function(q) { return q.status === 'open' && !guestBets[q.id]; });
-      var submitArea = document.getElementById('submit-all-area');
-      if (submitArea) submitArea.style.display = hasUnbet ? 'block' : 'none';
-    } catch (err) {
-      container.innerHTML = '<p class="betting-msg error">Failed to load questions. Please refresh.</p>';
-    }
-  }
-
-  function renderQuestion(q, index) {
-    const bet = guestBets[q.id];
-    const options = typeof q.options === 'string' ? JSON.parse(q.options) : q.options;
-    const isSettled = q.status === 'settled';
-    const isClosed = q.status === 'closed';
-    const hasBet = !!bet;
-
-    let statusHtml = '';
-    if (isSettled) statusHtml = '<span class="question-status settled">Settled</span>';
-    else if (isClosed) statusHtml = '<span class="question-status closed">Closed</span>';
-    else statusHtml = '<span class="question-status open">Open</span>';
-
-    let optionsHtml = options.map(opt => {
-      let cls = 'option-btn';
-      let extra = '';
-      if (hasBet && bet.selected_option === opt) cls += ' selected';
-      if (isSettled && q.correct_option === opt) cls += ' correct';
-      if (isSettled && hasBet && bet.selected_option === opt && bet.selected_option !== q.correct_option) cls += ' wrong';
-      if (hasBet || isClosed || isSettled) extra = ' disabled';
-      return '<button class="' + cls + '"' + extra + ' onclick="selectOption(\'' + q.id + '\', this, \'' + opt.replace(/'/g, "\\'") + '\')">' + opt + '</button>';
-    }).join('');
-
-    let betArea = '';
-    if (!hasBet && !isClosed && !isSettled) {
-      betArea = '<div id="bet-area-' + q.id + '" style="display:none;">' +
-        '<div class="bet-amount-row">' +
-        '<span style="font-size:0.85rem;color:var(--muted-brown);">Wager:</span>' +
-        '<button class="bet-chip" onclick="setBetAmount(\'' + q.id + '\', 50)">50</button>' +
-        '<button class="bet-chip" onclick="setBetAmount(\'' + q.id + '\', 100)">100</button>' +
-        '<button class="bet-chip" onclick="setBetAmount(\'' + q.id + '\', 250)">250</button>' +
-        '<input type="number" id="bet-amt-' + q.id + '" value="100" min="0" max="' + (currentGuest ? currentGuest.credits_remaining : 1000) + '" oninput="updateCreditsDisplay()">' +
-        '</div>' +
-        '<div id="bet-msg-' + q.id + '"></div>' +
-        '</div>';
-    } else if (hasBet) {
-      let badge = '&#10003; You bet ' + bet.amount + ' on "' + bet.selected_option + '"';
-      if (isSettled) {
-        badge += bet.payout > 0 ? ' \u2014 Won ' + bet.payout.toLocaleString() + ' laddus!' : ' \u2014 Lost';
-      }
-      betArea = '<div class="bet-placed-badge">' + badge + '</div>';
-    }
-
-    return '<div class="question-card ' + (isSettled ? 'settled' : '') + '">' +
-      statusHtml +
-      '<div class="question-text">' + (index + 1) + '. ' + q.question_text + ' <span style="display:inline-block;background:var(--maroon);color:#fff;font-size:0.7rem;padding:2px 8px;border-radius:10px;vertical-align:middle;margin-left:6px;font-family:Lora,serif;">' + (q.odds || 2) + 'x</span></div>' +
-      optionsHtml + betArea + '</div>';
-  }
-
-  function selectOption(qId, btn, option) {
-    if (guestBets[qId]) return;
-    const card = btn.closest('.question-card');
-    // If clicking the already-selected option, deselect it
-    if (selectedOptions[qId] === option) {
-      btn.classList.remove('selected');
-      delete selectedOptions[qId];
-      var betArea = document.getElementById('bet-area-' + qId);
-      if (betArea) betArea.style.display = 'none';
-      document.getElementById('bet-amt-' + qId).value = '100';
-      var msgEl = document.getElementById('bet-msg-' + qId);
-      if (msgEl) msgEl.innerHTML = '';
-      updateCreditsDisplay();
-      return;
-    }
-    card.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
-    btn.classList.add('selected');
-    selectedOptions[qId] = option;
-    var betArea2 = document.getElementById('bet-area-' + qId);
-    if (betArea2) betArea2.style.display = 'block';
-    updateCreditsDisplay();
-  }
-
-  function setBetAmount(qId, amount) {
-    document.getElementById('bet-amt-' + qId).value = amount;
-    updateCreditsDisplay();
-    // Warn if this pushes them over
-    var pending = getPendingTotal();
-    var msgEl = document.getElementById('bet-msg-' + qId);
-    if (pending > currentGuest.credits_remaining && msgEl) {
-      msgEl.innerHTML = '<div class="betting-msg error" style="font-size:0.82rem;margin-top:6px;">You\'ve exceeded your laddus! Lower some wagers.</div>';
-    } else if (msgEl) {
-      msgEl.innerHTML = '';
-    }
-  }
-
-  async function submitAllBets() {
-    if (!sb || !currentGuest) return;
-    var submitBtn = document.querySelector('.submit-all-btn');
-    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Submitting...'; }
-    var submitMsg = document.getElementById('submit-all-msg');
-
-    // Collect all questions that have a selection but no existing bet
-    var pending = [];
-    betQuestions.forEach(function(q) {
-      if (q.status === 'open' && !guestBets[q.id] && selectedOptions[q.id]) {
-        var amtEl = document.getElementById('bet-amt-' + q.id);
-        var amount = amtEl ? parseInt(amtEl.value) : 100;
-        if (amount > 0) {
-          pending.push({ qId: q.id, option: selectedOptions[q.id], amount: amount, text: q.question_text });
-        }
-      }
-    });
-
-    if (pending.length === 0) {
-      if (submitMsg) submitMsg.innerHTML = '<div class="betting-msg error">Select your predictions first! Pick an option and set a wager for each question.</div>';
-      return;
-    }
-
-    // Check total doesn't exceed credits
-    var totalWager = pending.reduce(function(s, p) { return s + p.amount; }, 0);
-    if (totalWager > currentGuest.credits_remaining) {
-      if (submitMsg) submitMsg.innerHTML = '<div class="betting-msg error">Total wager (' + totalWager + ') exceeds your laddus (' + currentGuest.credits_remaining + '). Lower some wagers!</div>';
-      return;
-    }
-
-    if (submitMsg) submitMsg.innerHTML = '<div class="betting-msg">Submitting ' + pending.length + ' bet' + (pending.length > 1 ? 's' : '') + '...</div>';
-
-    var success = 0;
-    var errors = [];
-    for (var i = 0; i < pending.length; i++) {
-      var p = pending[i];
-      try {
-        var resp = await sb.rpc('place_bet', {
-          p_guest_id: currentGuest.id,
-          p_question_id: p.qId,
-          p_selected_option: p.option,
-          p_amount: p.amount
-        });
-        if (resp.error) {
-          errors.push(p.text + ': ' + (resp.error.message || 'failed'));
-        } else if (resp.data && resp.data.success) {
-          currentGuest.credits_remaining = resp.data.credits_remaining;
-          success++;
-        } else {
-          errors.push(p.text + ': ' + ((resp.data && resp.data.error) || 'failed'));
-        }
-      } catch (err) {
-        errors.push(p.text + ': connection error');
-      }
-      updateCreditsDisplay();
-    }
-
-    // Re-fetch guest to ensure credits are in sync with DB
-    try {
-      var { data: refreshed } = await sb.from('guests').select('*').eq('id', currentGuest.id).single();
-      if (refreshed) { currentGuest = refreshed; updateCreditsDisplay(); }
-    } catch(e) {}
-    if (errors.length > 0) {
-      if (submitMsg) submitMsg.innerHTML = '<div class="betting-msg error">' + success + ' placed, ' + errors.length + ' failed. ' + errors.join('; ') + '</div>';
-    } else {
-      if (submitMsg) submitMsg.innerHTML = '<div class="betting-msg success">All ' + success + ' bets placed!</div>';
-    }
-    if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Submit All Bets'; }
-    loadQuestions();
-  }
-
-  async function loadLeaderboard() {
-    if (!sb) return;
-    const container = document.getElementById('bet-leaderboard');
-    
-    try {
-      const { data } = await sb.from('leaderboard').select('*');
-      if (!data || data.length === 0) {
-        container.innerHTML = '<p style="color:var(--muted-brown);">No players yet. Be the first!</p>';
-        return;
-      }
-
-      const sorted = data.sort((a, b) => b.total_score - a.total_score);
-      const medals = ['&#129351;', '&#129352;', '&#129353;'];
-      
-      let rows = sorted.map((p, i) => {
-        const rank = i < 3 ? '<span class="rank-medal">' + medals[i] + '</span>' : (i + 1);
-        const isMe = currentGuest && p.id === currentGuest.id;
-        const style = isMe ? ' style="background:rgba(139,46,59,0.05);"' : '';
-        return '<tr' + style + '><td>' + rank + '</td><td>' + p.display_name + (isMe ? ' (you)' : '') + '</td><td>' + p.bets_placed + '</td><td style="font-weight:600;">' + p.total_score.toLocaleString() + '</td></tr>';
-      }).join('');
-
-      container.innerHTML = '<table class="leaderboard-table"><thead><tr><th>#</th><th>Player</th><th>Bets</th><th>Score</th></tr></thead><tbody>' + rows + '</tbody></table>';
-    } catch (err) {
-      container.innerHTML = '<p class="betting-msg error">Failed to load leaderboard.</p>';
-    }
-  }
-
-  function showBetTab(tab) {
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    var clickedBtn = document.querySelector('.tab-btn[onclick*="' + tab + '"]');
-    if (clickedBtn) clickedBtn.classList.add('active');
-    document.getElementById('bet-tab-questions').style.display = tab === 'questions' ? 'block' : 'none';
-    document.getElementById('bet-tab-leaderboard').style.display = tab === 'leaderboard' ? 'block' : 'none';
-    if (tab === 'leaderboard') loadLeaderboard();
+  async function rpc(name, args) {
+    if (!initSupabase()) throw new Error('offline');
+    const resp = await sb.rpc(name, args || {});
+    if (resp.error) throw new Error(resp.error.message || 'Request failed');
+    return resp.data;
   }
 
   function showBetMsg(elId, msg, type) {
     const el = document.getElementById(elId);
-    if (el) el.innerHTML = '<div class="betting-msg ' + type + '">' + msg + '</div>';
+    if (el) el.innerHTML = msg ? '<div class="betting-msg ' + (type || '') + '">' + msg + '</div>' : '';
   }
 
-  
+  // ---------- Views ----------
+  const BET_VIEWS = ['bet-loading', 'bet-join', 'bet-game', 'bet-done', 'bet-closed', 'bet-offline'];
+  function showBetView(id) {
+    BET_VIEWS.forEach(function(v) {
+      const el = document.getElementById(v);
+      if (el) el.style.display = (v === id) ? 'block' : 'none';
+    });
+  }
 
-  // ===== ADMIN PANEL =====
+  function showBetTab(tab) {
+    document.querySelectorAll('#betting .tab-btn').forEach(function(b) {
+      b.classList.toggle('active', b.getAttribute('data-tab') === tab);
+    });
+    document.getElementById('bet-tab-play').style.display = tab === 'play' ? 'block' : 'none';
+    document.getElementById('bet-tab-leaderboard').style.display = tab === 'leaderboard' ? 'block' : 'none';
+    if (tab === 'leaderboard') loadLeaderboard();
+  }
+
+  // Decide which screen this phone should see
+  async function betInit() {
+    showBetView('bet-loading');
+    if (!initSupabase()) { showBetView('bet-offline'); return; }
+    try {
+      const state = await rpc('get_game_state');
+      gameStatus = (state && state.status) || 'open';
+      const savedId = storeGet();
+      if (savedId) {
+        const p = await rpc('get_player', { p_guest_id: savedId });
+        if (p && p.exists) {
+          currentGuest = { id: savedId, display_name: p.display_name };
+          if (p.submitted) { renderDone(p); return; }
+          if (gameStatus === 'settled') { showBetView('bet-closed'); return; }
+          await startGame();
+          return;
+        }
+        storeClear();          // player was wiped by Reset All
+        currentGuest = null;
+      }
+      if (gameStatus === 'settled') { showBetView('bet-closed'); return; }
+      document.getElementById('bet-guest-name').value = '';
+      showBetMsg('bet-login-msg', '');
+      showBetView('bet-join');
+    } catch (err) {
+      showBetView('bet-offline');
+    }
+  }
+
+  async function betLogin() {
+    const name = document.getElementById('bet-guest-name').value.trim();
+    if (!name) { showBetMsg('bet-login-msg', 'Please enter your name.', 'error'); return; }
+    const btn = document.getElementById('bet-join-btn');
+    btn.disabled = true;
+    try {
+      const res = await rpc('join_game', { p_name: name });
+      if (!res || !res.success) {
+        if (res && res.code === 'closed') { gameStatus = 'settled'; showBetView('bet-closed'); return; }
+        showBetMsg('bet-login-msg', esc((res && res.error) || 'Could not join.'), 'error');
+        return;
+      }
+      currentGuest = { id: res.guest_id, display_name: res.display_name };
+      storeSet(res.guest_id);
+      await startGame();
+    } catch (err) {
+      showBetMsg('bet-login-msg', 'Connection problem. Please try again.', 'error');
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  // Before submitting only: lets someone fix a typo in their name
+  function betChangeName() {
+    storeClear();
+    currentGuest = null;
+    picks = {};
+    document.getElementById('bet-guest-name').value = '';
+    showBetMsg('bet-login-msg', '');
+    showBetView('bet-join');
+  }
+
+  async function startGame() {
+    const { data, error } = await sb.from('questions').select('id, question_text, options, odds, sort_order').order('sort_order');
+    if (error) throw error;
+    betQuestions = data || [];
+    picks = {};
+    document.getElementById('bet-player-name').textContent = currentGuest.display_name;
+    renderQuestions();
+    updateWagerBar();
+    showBetMsg('submit-all-msg', '');
+    showBetView('bet-game');
+  }
+
+  function renderQuestions() {
+    const list = document.getElementById('bet-questions-list');
+    list.innerHTML = betQuestions.map(function(q, i) {
+      const opts = (typeof q.options === 'string' ? JSON.parse(q.options) : q.options) || [];
+      const optHtml = opts.map(function(opt) {
+        return '<button type="button" class="option-btn" data-qid="' + q.id + '" data-opt="' + esc(opt) + '">' + esc(opt) + '</button>';
+      }).join('');
+      return '<div class="question-card" id="qcard-' + q.id + '">' +
+        '<div class="question-text">' + (i + 1) + '. ' + esc(q.question_text) +
+        ' <span class="odds-badge">' + (q.odds || 2) + 'x</span></div>' +
+        optHtml +
+        '<div class="bet-area" id="bet-area-' + q.id + '" style="display:none;">' +
+          '<div class="bet-amount-row">' +
+            '<span style="font-size:0.85rem;color:var(--muted-brown);">Wager:</span>' +
+            '<button type="button" class="bet-chip" data-qid="' + q.id + '" data-amt="100">100</button>' +
+            '<button type="button" class="bet-chip" data-qid="' + q.id + '" data-amt="250">250</button>' +
+            '<button type="button" class="bet-chip" data-qid="' + q.id + '" data-amt="rest">Rest</button>' +
+            '<input type="number" inputmode="numeric" min="0" step="1" placeholder="0" id="bet-amt-' + q.id + '" data-qid="' + q.id + '">' +
+          '</div>' +
+          '<div class="bet-win-hint" id="bet-hint-' + q.id + '"></div>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function wagerTotal() {
+    return Object.keys(picks).reduce(function(s, k) { return s + (picks[k].amount || 0); }, 0);
+  }
+
+  function selectOption(qId, option) {
+    const card = document.getElementById('qcard-' + qId);
+    const area = document.getElementById('bet-area-' + qId);
+    const amtEl = document.getElementById('bet-amt-' + qId);
+    if (picks[qId] && picks[qId].option === option) {
+      // tap again = unselect, wager cleared
+      delete picks[qId];
+      card.querySelectorAll('.option-btn').forEach(function(b) { b.classList.remove('selected'); });
+      area.style.display = 'none';
+      amtEl.value = '';
+    } else {
+      const prevAmt = picks[qId] ? picks[qId].amount : 0;
+      picks[qId] = { option: option, amount: prevAmt };
+      card.querySelectorAll('.option-btn').forEach(function(b) {
+        b.classList.toggle('selected', b.getAttribute('data-opt') === option);
+      });
+      area.style.display = 'block';
+    }
+    updateWagerBar();
+  }
+
+  function setWager(qId, amount) {
+    if (!picks[qId]) return;
+    let amt = parseInt(amount, 10);
+    if (isNaN(amt) || amt < 0) amt = 0;
+    picks[qId].amount = amt;
+    updateWagerBar();
+  }
+
+  function updateWagerBar() {
+    const total = wagerTotal();
+    const left = TOTAL_LADDUS - total;
+    const bar = document.getElementById('wager-bar');
+    const text = document.getElementById('wager-bar-text');
+    const fill = document.getElementById('wager-bar-fill');
+    bar.classList.remove('ok', 'over', 'under');
+    let msg;
+    if (total > TOTAL_LADDUS) {
+      bar.classList.add('over');
+      msg = 'Over by <strong>' + fmt(-left) + '</strong> &mdash; lower some wagers';
+    } else if (total === TOTAL_LADDUS) {
+      bar.classList.add('ok');
+      msg = '&#10003; All <strong>1,000</strong> laddus wagered &mdash; ready to submit!';
+    } else {
+      bar.classList.add('under');
+      msg = 'Wagered <strong>' + fmt(total) + '</strong> / 1,000 &middot; <strong>' + fmt(left) + '</strong> left';
+    }
+    text.innerHTML = msg;
+    fill.style.width = Math.min(100, total / TOTAL_LADDUS * 100) + '%';
+
+    // per-question win hints
+    betQuestions.forEach(function(q) {
+      const hint = document.getElementById('bet-hint-' + q.id);
+      if (!hint) return;
+      const p = picks[q.id];
+      hint.textContent = (p && p.amount > 0) ? 'Win ' + fmt(p.amount * (q.odds || 2)) + ' laddus if right' : (p ? 'Enter a wager for this pick' : '');
+    });
+
+    // submit button state
+    const missing = Object.keys(picks).filter(function(k) { return !(picks[k].amount > 0); });
+    const btn = document.getElementById('submit-all-btn');
+    const help = document.getElementById('submit-help');
+    let reason = '';
+    if (Object.keys(picks).length === 0) reason = 'Pick an answer and wager on at least one question.';
+    else if (missing.length) reason = 'Add a wager to every pick, or tap the answer again to unselect it.';
+    else if (total < TOTAL_LADDUS) reason = 'Use all 1,000 laddus to submit (' + fmt(left) + ' left).';
+    else if (total > TOTAL_LADDUS) reason = 'You are ' + fmt(-left) + ' over. Lower some wagers.';
+    btn.disabled = !!reason || betSubmitting;
+    help.textContent = reason;
+  }
+
+  async function submitAllBets() {
+    if (betSubmitting || !currentGuest) return;
+    updateWagerBar();
+    if (document.getElementById('submit-all-btn').disabled) return;
+    const bets = Object.keys(picks).map(function(qId) {
+      return { question_id: qId, option: picks[qId].option, amount: picks[qId].amount };
+    });
+    if (!confirm('Submit your bets? You cannot change them after this.')) return;
+    betSubmitting = true;
+    const btn = document.getElementById('submit-all-btn');
+    btn.disabled = true; btn.textContent = 'Submitting...';
+    try {
+      const res = await rpc('submit_bets', { p_guest_id: currentGuest.id, p_bets: bets });
+      if (res && res.success) {
+        const p = await rpc('get_player', { p_guest_id: currentGuest.id });
+        renderDone(p);
+        window.scrollTo({ top: document.getElementById('betting').offsetTop, behavior: 'smooth' });
+      } else {
+        const err = (res && res.error) || 'Could not submit.';
+        if (/closed/i.test(err)) { gameStatus = 'settled'; showBetView('bet-closed'); }
+        else if (/not found/i.test(err)) { storeClear(); betInit(); }
+        else showBetMsg('submit-all-msg', esc(err), 'error');
+      }
+    } catch (err) {
+      showBetMsg('submit-all-msg', 'Connection problem. Your bets were not submitted. Please try again.', 'error');
+    } finally {
+      betSubmitting = false;
+      btn.textContent = 'Submit My Bets';
+      updateWagerBar();
+    }
+  }
+
+  async function renderDone(p) {
+    const settled = gameStatus === 'settled';
+    document.getElementById('bet-done-name').textContent = p.display_name;
+    const bets = p.bets || [];
+    let won = 0;
+    const rows = bets.map(function(b) {
+      let result = '';
+      if (settled) {
+        won += b.payout || 0;
+        if (b.correct_option === 'VOID') result = '<span class="pick-result void">Void &middot; refunded ' + fmt(b.amount) + '</span>';
+        else if (b.option === b.correct_option) result = '<span class="pick-result win">&#10003; Won ' + fmt(b.payout) + '</span>';
+        else result = '<span class="pick-result lose">&#10007; Answer: ' + esc(b.correct_option) + '</span>';
+      }
+      return '<div class="pick-row"><div class="pick-q">' + esc(b.question) + '</div>' +
+        '<div class="pick-a">' + esc(b.option) + ' &middot; ' + fmt(b.amount) + ' laddus @ ' + b.odds + 'x</div>' + result + '</div>';
+    }).join('');
+    document.getElementById('bet-done-picks').innerHTML = rows;
+    const summary = document.getElementById('bet-done-summary');
+    if (settled) {
+      summary.innerHTML = 'You won <strong>' + fmt(won) + '</strong> laddus!' + '<span id="bet-done-rank"></span>';
+      try {
+        const lb = await rpc('get_leaderboard');
+        const me = (lb.rows || []).find(function(r) { return r.name === p.display_name; });
+        if (me) document.getElementById('bet-done-rank').innerHTML = '<br>You placed <strong>#' + me.rank + '</strong> of ' + lb.rows.length + '.';
+      } catch (e) {}
+    } else {
+      summary.innerHTML = 'Your bets are locked in. Results go up on the leaderboard after the ceremony.';
+    }
+    showBetView('bet-done');
+  }
+
+  async function loadLeaderboard() {
+    const container = document.getElementById('bet-leaderboard');
+    container.innerHTML = '<div class="betting-loading">Loading leaderboard...</div>';
+    try {
+      const lb = await rpc('get_leaderboard');
+      if (lb.status !== 'settled') {
+        container.innerHTML = '<p class="lb-wait">Results will be posted after the ceremony.<br><strong>' + fmt(lb.players) + '</strong> guest' + (lb.players === 1 ? ' has' : 's have') + ' placed bets so far.</p>';
+        return;
+      }
+      if (!lb.rows || lb.rows.length === 0) {
+        container.innerHTML = '<p class="lb-wait">No one placed bets this time.</p>';
+        return;
+      }
+      const medals = { 1: '&#129351;', 2: '&#129352;', 3: '&#129353;' };
+      const meName = currentGuest ? currentGuest.display_name : null;
+      const rows = lb.rows.map(function(r) {
+        const isMe = meName && r.name === meName;
+        return '<tr' + (isMe ? ' class="me"' : '') + '><td>' + (medals[r.rank] ? '<span class="rank-medal">' + medals[r.rank] + '</span>' : r.rank) +
+          '</td><td>' + esc(r.name) + (isMe ? ' (you)' : '') + '</td><td>' + r.correct + '</td><td style="font-weight:600;">' + fmt(r.won) + '</td></tr>';
+      }).join('');
+      container.innerHTML = '<table class="leaderboard-table"><thead><tr><th>#</th><th>Player</th><th>Correct</th><th>Laddus won</th></tr></thead><tbody>' + rows + '</tbody></table>';
+    } catch (err) {
+      container.innerHTML = '<p class="betting-msg error">Could not load the leaderboard. Please try again.</p>';
+    }
+  }
+
+  // Event wiring for the questions list (no inline handlers, so apostrophes in text are safe)
+  document.addEventListener('click', function(e) {
+    const opt = e.target.closest('#bet-questions-list .option-btn');
+    if (opt) { selectOption(opt.getAttribute('data-qid'), opt.getAttribute('data-opt')); return; }
+    const chip = e.target.closest('#bet-questions-list .bet-chip');
+    if (chip) {
+      const qId = chip.getAttribute('data-qid');
+      if (!picks[qId]) return;
+      let amt = chip.getAttribute('data-amt');
+      if (amt === 'rest') amt = Math.max(0, TOTAL_LADDUS - (wagerTotal() - (picks[qId].amount || 0)));
+      document.getElementById('bet-amt-' + qId).value = amt;
+      setWager(qId, amt);
+    }
+  });
+  document.addEventListener('input', function(e) {
+    if (e.target.matches && e.target.matches('#bet-questions-list input[type=number]')) {
+      setWager(e.target.getAttribute('data-qid'), e.target.value);
+    }
+  });
+
+  // ===== ADMIN PANEL (the Dealer) =====
   let adminPassword = null;
-  let adminSelections = {};
+  let adminAnswers = {};
+  let adminQuestions = [];
 
   function showAdminLogin() {
-    if (!sb) initSupabase();
+    initSupabase();
     document.getElementById('admin-overlay').classList.add('active');
+    if (adminPassword) { openAdminDashboard(); return; }
     document.getElementById('admin-pwd-screen').style.display = 'block';
     document.getElementById('admin-questions-screen').style.display = 'none';
     document.getElementById('admin-pwd').value = '';
+    document.getElementById('admin-pwd-msg').innerHTML = '';
     document.getElementById('admin-pwd').focus();
   }
 
@@ -1796,181 +1828,144 @@
     document.getElementById('admin-overlay').classList.remove('active');
   }
 
+  function showAdminMsg(elId, msg, type) {
+    const el = document.getElementById(elId);
+    if (el) el.innerHTML = msg ? '<div class="admin-msg ' + type + '">' + msg + '</div>' : '';
+  }
+
   async function adminLogin() {
     const pwd = document.getElementById('admin-pwd').value.trim();
     if (!pwd) return;
-    
-    // Verify password by calling reset with it (it won't reset if we don't confirm in UI)
-    // Better: call settle with a fake ID to test password
     try {
-      var resp = await sb.rpc('admin_settle_question', {
-        p_question_id: '00000000-0000-0000-0000-000000000000',
-        p_correct_option: 'test',
-        p_password: pwd
-      });
-      // If password is wrong, resp.data.error will say 'Invalid password'
-      if (resp.data && resp.data.error === 'Invalid password') {
-        showAdminMsg('admin-pwd-msg', 'Wrong password.', 'error');
-        return;
-      }
-    } catch(e) {}
-    
-    adminPassword = pwd;
-    await loadAdminQuestions();
-    
+      const ok = await rpc('admin_check_password', { p_password: pwd });
+      if (!ok) { showAdminMsg('admin-pwd-msg', 'Wrong password.', 'error'); return; }
+      adminPassword = pwd;
+      await openAdminDashboard();
+    } catch (err) {
+      showAdminMsg('admin-pwd-msg', 'Connection problem. Try again.', 'error');
+    }
+  }
+
+  async function openAdminDashboard() {
     document.getElementById('admin-pwd-screen').style.display = 'none';
     document.getElementById('admin-questions-screen').style.display = 'block';
+    showAdminMsg('admin-pwd-msg2', '');
+    const list = document.getElementById('admin-q-list');
+    list.innerHTML = '<div class="betting-loading">Loading...</div>';
+    try {
+      const lb = await rpc('get_leaderboard');
+      const { data, error } = await sb.from('questions').select('id, question_text, options, correct_option, sort_order').order('sort_order');
+      if (error) throw error;
+      adminQuestions = data || [];
+      adminAnswers = {};
+      const settled = lb.status === 'settled';
+      document.getElementById('admin-status').innerHTML = settled
+        ? '<strong>Game settled.</strong> ' + fmt(lb.players) + ' players. The leaderboard is live and the game is closed.'
+        : '<strong>Betting open.</strong> ' + fmt(lb.players) + ' guest' + (lb.players === 1 ? ' has' : 's have') + ' submitted bets.';
+      document.getElementById('admin-settle-area').style.display = settled ? 'none' : 'block';
+      document.getElementById('admin-settle-help').style.display = settled ? 'none' : 'block';
+      renderAdminQuestions(settled);
+    } catch (err) {
+      list.innerHTML = '<div class="admin-msg error">Could not load. Close and try again.</div>';
+    }
   }
 
-  async function loadAdminQuestions() {
-    const { data: qs } = await sb.from('questions').select('*').order('sort_order');
-    if (!qs) return;
-    
-    const container = document.getElementById('admin-q-list');
-    adminSelections = {};
-    
-    const raceLabels = {
-      1: 'RACE 1 | THE ARRIVAL', 2: 'RACE 1 | THE ARRIVAL', 3: 'RACE 1 | THE ARRIVAL',
-      4: 'RACE 2 | THE MAIN EVENT', 5: 'RACE 2 | THE MAIN EVENT',
-      6: 'RACE 3 | THE VOWS', 7: 'RACE 3 | THE VOWS', 8: 'RACE 3 | THE VOWS',
-      9: 'RACE 4 | THE BIG KNOTS', 10: 'RACE 4 | THE BIG KNOTS'
-    };
-    const raceStarts = [1, 4, 6, 9];
-    
+  function renderAdminQuestions(settled) {
+    const raceLabels = { 1: 'Race 1 | The Arrival', 4: 'Race 2 | The Main Event', 6: 'Race 3 | The Vows', 9: 'Race 4 | The Big Knots' };
     let html = '';
-    qs.forEach(function(q) {
-      const isSettled = q.status === 'settled';
-      const opts = q.options || [];
-      
-      if (raceStarts.includes(q.sort_order)) {
-        html += '<div style="font-family:Cormorant Garamond,serif; color:var(--gold); font-size:0.85rem; font-weight:600; letter-spacing:1px; margin:16px 0 8px; text-transform:uppercase;">' + raceLabels[q.sort_order] + '</div>';
-      }
-      
-      html += '<div class="admin-q-card' + (isSettled ? ' settled' : '') + '" id="admin-q-' + q.id + '">';
-      html += '<h4>' + q.question_text + '</h4>';
-      
-      if (isSettled) {
-        html += '<div style="font-size:0.85rem; color:#4a9;">Settled: ' + q.correct_option + '</div>';
+    adminQuestions.forEach(function(q) {
+      if (raceLabels[q.sort_order]) html += '<div class="admin-race-label">' + raceLabels[q.sort_order] + '</div>';
+      html += '<div class="admin-q-card' + (settled ? ' settled' : '') + '" id="admin-q-' + q.id + '"><h4>' + esc(q.question_text) + '</h4>';
+      if (settled) {
+        html += '<div style="font-size:0.85rem;color:#4a9;">' + (q.correct_option === 'VOID' ? 'Void (wagers refunded)' : 'Answer: ' + esc(q.correct_option)) + '</div>';
       } else {
-        opts.forEach(function(opt) {
-          html += '<button class="admin-opt-btn" data-qid="' + q.id + '" data-opt="' + opt.replace(/"/g, '&quot;') + '">' + opt + '</button>';
+        (q.options || []).forEach(function(opt) {
+          html += '<button type="button" class="admin-opt-btn" data-qid="' + q.id + '" data-opt="' + esc(opt) + '">' + esc(opt) + '</button>';
         });
+        html += '<button type="button" class="admin-opt-btn void" data-qid="' + q.id + '" data-opt="VOID">Void (didn\'t happen)</button>';
       }
-      
       html += '</div>';
     });
-    
-    container.innerHTML = html;
-    // Event delegation for admin option buttons
-    container.querySelectorAll('.admin-opt-btn').forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        var qId = this.getAttribute('data-qid');
-        var opt = this.getAttribute('data-opt');
-        adminSelectOption(qId, this, opt);
-      });
-    });
+    document.getElementById('admin-q-list').innerHTML = html;
+    updateAdminCount();
   }
 
-  function adminSelectOption(qId, btn, option) {
-    // Deselect siblings
-    var card = btn.parentElement;
-    card.querySelectorAll('.admin-opt-btn').forEach(function(b) { b.classList.remove('selected'); });
-    btn.classList.add('selected');
-    adminSelections[qId] = option;
+  function updateAdminCount() {
+    const n = Object.keys(adminAnswers).length;
+    const total = adminQuestions.length;
+    const btn = document.getElementById('admin-settle-btn');
+    if (!btn) return;
+    btn.disabled = n < total;
+    btn.textContent = n < total ? 'Answer all questions (' + n + '/' + total + ')' : 'Settle Bets & Show Leaderboard';
   }
+
+  document.addEventListener('click', function(e) {
+    const b = e.target.closest('#admin-q-list .admin-opt-btn');
+    if (!b) return;
+    const qId = b.getAttribute('data-qid');
+    const opt = b.getAttribute('data-opt');
+    const card = document.getElementById('admin-q-' + qId);
+    if (adminAnswers[qId] === opt) {
+      delete adminAnswers[qId];
+      b.classList.remove('selected');
+    } else {
+      adminAnswers[qId] = opt;
+      card.querySelectorAll('.admin-opt-btn').forEach(function(x) { x.classList.toggle('selected', x === b); });
+    }
+    updateAdminCount();
+  });
 
   async function adminSettleAll() {
-    var keys = Object.keys(adminSelections);
-    if (keys.length === 0) {
-      showAdminMsg('admin-pwd-msg2', 'Select correct answers first.', 'error');
-      return;
-    }
-    
-    var settled = 0;
-    var errors = [];
-    
-    for (var i = 0; i < keys.length; i++) {
-      var qId = keys[i];
-      var opt = adminSelections[qId];
-      
-      var resp = await sb.rpc('admin_settle_question', {
-        p_question_id: qId,
-        p_correct_option: opt,
-        p_password: adminPassword
-      });
-      
-      if (resp.error) {
-        errors.push(resp.error.message);
-      } else if (resp.data && resp.data.success === false) {
-        errors.push(resp.data.error || 'Failed');
-        break;
-      } else {
-        settled++;
-        var card = document.getElementById('admin-q-' + qId);
-        if (card) { card.classList.add('settled'); }
-      }
-    }
-    
-    if (errors.length > 0) {
-      showAdminMsg('admin-pwd-msg2', errors[0], 'error');
-    } else {
-      showAdminMsg('admin-pwd-msg2', settled + ' question(s) settled! Leaderboard updated.', 'success');
-      adminSelections = {};
-      await loadAdminQuestions();
-      loadQuestions();
-      // Show leaderboard tab immediately
-      var lbBtn = document.getElementById('leaderboard-tab-btn');
-      if (lbBtn) lbBtn.style.display = '';
-      // Auto-close admin panel after 2 seconds
-      setTimeout(function() { closeAdmin(); }, 2000);
-    }
-  }
-
-
-  async function adminResetAll() {
+    if (Object.keys(adminAnswers).length < adminQuestions.length) return;
+    if (!confirm('Settle all bets? This scores everyone, shows the leaderboard, and closes the game to new players.')) return;
+    const btn = document.getElementById('admin-settle-btn');
+    btn.disabled = true; btn.textContent = 'Settling...';
     try {
-      var resp = await sb.rpc('admin_reset_all', { p_password: adminPassword });
-      if (resp.error) {
-        showAdminMsg('admin-pwd-msg2', resp.error.message, 'error');
-      } else if (resp.data && resp.data.success) {
-        showAdminMsg('admin-pwd-msg2', 'Game reset! ' + resp.data.bets_deleted + ' bets deleted, ' + resp.data.guests_reset + ' guests restored, ' + resp.data.questions_reopened + ' questions reopened.', 'success');
-        adminSelections = {};
-        selectedOptions = {};
-        guestBets = {};
-        await loadAdminQuestions();
-        loadQuestions();
-        var lbBtn = document.getElementById('leaderboard-tab-btn');
-        if (lbBtn) lbBtn.style.display = 'none';
-        // Refresh guest credits if logged in
-        if (currentGuest) {
-          try {
-            var { data: refreshed } = await sb.from('guests').select('*').eq('id', currentGuest.id).single();
-            if (refreshed) { currentGuest = refreshed; updateCreditsDisplay(); }
-          } catch(e) {}
-        }
-        setTimeout(function() { closeAdmin(); }, 2000);
+      const res = await rpc('admin_settle_all', { p_password: adminPassword, p_answers: adminAnswers });
+      if (res && res.success) {
+        showAdminMsg('admin-pwd-msg2', 'Settled! ' + fmt(res.players) + ' players scored. Leaderboard is live.', 'success');
+        gameStatus = 'settled';
+        await openAdminDashboard();
+        showAdminMsg('admin-pwd-msg2', 'Settled! ' + fmt(res.players) + ' players scored. Leaderboard is live.', 'success');
+        betInit();
+        showBetTab('leaderboard');
+        setTimeout(closeAdmin, 1800);
       } else {
-        showAdminMsg('admin-pwd-msg2', (resp.data && resp.data.error) || 'Reset failed', 'error');
+        showAdminMsg('admin-pwd-msg2', esc((res && res.error) || 'Settle failed.'), 'error');
+        updateAdminCount();
       }
     } catch (err) {
-      showAdminMsg('admin-pwd-msg2', 'Connection error', 'error');
+      showAdminMsg('admin-pwd-msg2', 'Connection problem. Nothing was settled. Try again.', 'error');
+      updateAdminCount();
     }
   }
 
-  function showAdminMsg(elId, msg, type) {
-    var el = document.getElementById(elId);
-    if (el) { el.innerHTML = '<div class="admin-msg ' + type + '">' + msg + '</div>'; }
-    setTimeout(function() { if (el) el.innerHTML = ''; }, 5000);
+  async function adminResetAll() {
+    if (!confirm('RESET ALL: delete every player, bet and answer and start the game from scratch?')) return;
+    if (!confirm('This cannot be undone. Really reset?')) return;
+    try {
+      const res = await rpc('admin_reset_all', { p_password: adminPassword });
+      if (res && res.success) {
+        storeClear();
+        currentGuest = null; picks = {}; gameStatus = 'open';
+        await openAdminDashboard();
+        showAdminMsg('admin-pwd-msg2', 'Game reset. ' + fmt(res.players_deleted) + ' players and ' + fmt(res.bets_deleted) + ' bets deleted.', 'success');
+        showBetTab('play');
+        betInit();
+        setTimeout(closeAdmin, 1800);
+      } else {
+        showAdminMsg('admin-pwd-msg2', esc((res && res.error) || 'Reset failed.'), 'error');
+      }
+    } catch (err) {
+      showAdminMsg('admin-pwd-msg2', 'Connection problem. Nothing was reset. Try again.', 'error');
+    }
   }
 
-  // Auto-login on section open
+  // Load the right screen whenever the Wedding Bets page is opened
   const origShowSection = showSection;
   showSection = function(id) {
     origShowSection(id);
-    if (id === 'betting') {
-      initSupabase();
-      if (!currentGuest) betAutoLogin();
-    }
+    if (id === 'betting') { showBetTab('play'); betInit(); }
   };
 </script>
 
