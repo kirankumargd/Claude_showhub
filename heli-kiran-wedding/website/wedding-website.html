@@ -1546,11 +1546,15 @@
     
     try {
       const { data: questions } = await sb.from('questions').select('*').order('sort_order');
-      const { data: bets } = await sb.from('bets').select('*').eq('guest_id', currentGuest.id);
+      var bets = [];
+      if (currentGuest) {
+        var betsResp = await sb.from('bets').select('*').eq('guest_id', currentGuest.id);
+        bets = betsResp.data || [];
+      }
       
       betQuestions = questions || [];
       guestBets = {};
-      (bets || []).forEach(b => { guestBets[b.question_id] = b; });
+      bets.forEach(b => { guestBets[b.question_id] = b; });
 
       if (betQuestions.length === 0) {
         container.innerHTML = '<p style="color:var(--muted-brown);">No questions yet. Check back soon!</p>';
@@ -1879,6 +1883,11 @@
       adminSelections = {};
       await loadAdminQuestions();
       loadQuestions();
+      // Show leaderboard tab immediately
+      var lbBtn = document.getElementById('leaderboard-tab-btn');
+      if (lbBtn) lbBtn.style.display = '';
+      // Auto-close admin panel after 2 seconds
+      setTimeout(function() { closeAdmin(); }, 2000);
     }
   }
 
