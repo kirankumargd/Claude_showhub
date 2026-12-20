@@ -1557,6 +1557,7 @@
       
       betQuestions = questions || [];
       guestBets = {};
+      selectedOptions = {};
       bets.forEach(b => { guestBets[b.question_id] = b; });
 
       if (betQuestions.length === 0) {
@@ -1919,6 +1920,37 @@
       if (lbBtn) lbBtn.style.display = '';
       // Auto-close admin panel after 2 seconds
       setTimeout(function() { closeAdmin(); }, 2000);
+    }
+  }
+
+
+  async function adminResetAll() {
+    try {
+      var resp = await sb.rpc('admin_reset_all', { p_password: adminPassword });
+      if (resp.error) {
+        showAdminMsg('admin-pwd-msg2', resp.error.message, 'error');
+      } else if (resp.data && resp.data.success) {
+        showAdminMsg('admin-pwd-msg2', 'Game reset! ' + resp.data.bets_deleted + ' bets deleted, ' + resp.data.guests_reset + ' guests restored, ' + resp.data.questions_reopened + ' questions reopened.', 'success');
+        adminSelections = {};
+        selectedOptions = {};
+        guestBets = {};
+        await loadAdminQuestions();
+        loadQuestions();
+        var lbBtn = document.getElementById('leaderboard-tab-btn');
+        if (lbBtn) lbBtn.style.display = 'none';
+        // Refresh guest credits if logged in
+        if (currentGuest) {
+          try {
+            var { data: refreshed } = await sb.from('guests').select('*').eq('id', currentGuest.id).single();
+            if (refreshed) { currentGuest = refreshed; updateCreditsDisplay(); }
+          } catch(e) {}
+        }
+        setTimeout(function() { closeAdmin(); }, 2000);
+      } else {
+        showAdminMsg('admin-pwd-msg2', (resp.data && resp.data.error) || 'Reset failed', 'error');
+      }
+    } catch (err) {
+      showAdminMsg('admin-pwd-msg2', 'Connection error', 'error');
     }
   }
 
