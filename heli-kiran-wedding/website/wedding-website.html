@@ -1258,6 +1258,7 @@
           <div id="admin-pwd-msg2"></div>
           <div id="admin-q-list"></div>
           <button class="admin-settle-all" onclick="adminSettleAll()">Settle All Selected</button>
+          <button class="admin-settle-all" onclick="if(confirm('FULL RESET: Delete all bets, restore 1000 laddus, reopen all questions?')){if(confirm('Cannot be undone. Really reset?')){adminResetAll();}}" style="background:#c0392b;margin-top:8px;">Reset All</button>
         </div>
       </div>
     </div>
